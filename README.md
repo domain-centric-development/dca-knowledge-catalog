@@ -210,7 +210,8 @@ Reviewed authored revisions live under `authored/<zone>/<slug>.md`. Generation c
 `bundle/manifest.json` names each sibling source's revision and content digest and the library
 versions. The catalog's own entry is a digest only — the commit that carries it is its revision, so
 sources and bundle may land in one commit. A resource-normalized bundle digest verifies a mirror as
-well. Exact id lookup starts with `rule/index-compact.md`. Every .NET implementation carries its
+well. Exact id lookup starts with `rule/index-compact.md`; planning a change starts with `digest/index.md`, each
+recipe in a few lines. Every .NET implementation carries its
 extracted C# evidence; a large node gains heading-based `evidence/` slices. An authored source
 carries `review:`, `owner:` and `evidence:`; a `draft` or `superseded` node is not normative and is
 never promoted automatically. A template's language and framework metadata and the router's

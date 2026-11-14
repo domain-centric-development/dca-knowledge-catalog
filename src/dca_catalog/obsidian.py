@@ -64,6 +64,7 @@ _GRAPH_COLORS = {
     "pitfall": 0xC9922E,   # amber
     "decision": 0xE8EAF0,  # mist
     "recipe": 0x2F7D4F,    # green
+    "digest": 0x5B6472,    # muted: navigation derived from the recipes
 }
 
 

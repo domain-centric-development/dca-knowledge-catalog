@@ -20,7 +20,7 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
-from . import docs, linker, markers, process, reference, rules, retrieval
+from . import digest, docs, linker, markers, process, reference, rules, retrieval
 from .mirror import mirror_bundle as _mirror, strip_resource as _strip_resource  # noqa: F401 — re-exported for tests
 from .okf import Node, RESERVED
 
@@ -230,6 +230,12 @@ def _build_indexes(nodes: list[Node], extra_dirs: tuple[str, ...] = ()) -> dict[
                     "the task router mapping construction tasks to recipes."
                 )
                 lines.append("")
+                lines.append(
+                    f"**Planning a change?** [{digest.DIGEST_DIR}/index.md]({digest.DIGEST_DIR}/index.md) — each "
+                    "recipe in a few lines: what it builds, its steps' first sentences, its templates by path. "
+                    "Read the digests of the kinds you plan; open a full recipe only for a decision they leave open."
+                )
+                lines.append("")
             lines.append(
                 "**What `review:` means on an authored node.** `reviewed` — an owner and evidence "
                 "have been verified. `draft` — written and wired into the graph, not yet through a "
@@ -407,6 +413,7 @@ def generate(repo_root: Path, out: Path) -> dict[str, int]:
     (out / "log.md").write_text(_log_md(counts), encoding="utf-8")
 
     (out / "rule/index-compact.md").write_text(retrieval.compact_index(index_nodes), encoding="utf-8")
+    digest.write(out)
     retrieval.write_manifest(repo_root, out, dict(counts))
 
     assert "index.md" in RESERVED and "log.md" in RESERVED  # spec invariants
