@@ -1,7 +1,7 @@
 ---
 type: Recipe
 title: Put an end-to-end test's preconditions in place through the input port
-tags: [recipe, testing, e2e, use-case]
+tags: [recipe, testing, use-case, port-in]
 review: draft
 owner: DCA catalog maintainers
 evidence: [/guide/e2e-testing.md, /guide/testing-levels.md, /marker/port-in/usecase.md]

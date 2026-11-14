@@ -12,6 +12,7 @@ tags: [guide, section]
 - [The use case once, each adapter its translation](#the-use-case-once-each-adapter-its-translation)
 - [Every invariant a unit test, every guard an invariant](#every-invariant-a-unit-test-every-guard-an-invariant)
 - [Integrated, not integrated against another system](#integrated-not-integrated-against-another-system)
+- [A test that holds](#a-test-that-holds)
 - [Smoke test, happy-path test, journey test](#smoke-test-happy-path-test-journey-test)
 - [Test shapes](#test-shapes)
 - [Related Documentation](#related-documentation)
