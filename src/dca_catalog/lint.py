@@ -19,6 +19,7 @@ from collections import defaultdict
 from pathlib import Path
 
 from .generate import _GENERATED_DIRS, _EXTENSIBLE_ZONE, _parse_front, _repo_root_default
+from .digest import DIGEST_DIR
 from .okf import RESERVED
 
 _EXTENSIBLE_DIRS = tuple(name for name, _t, _b in _EXTENSIBLE_ZONE)
@@ -54,7 +55,9 @@ Finding = tuple
 
 
 def _concept_files(bundle: Path) -> list[Path]:
-    return sorted(p for p in bundle.rglob("*.md") if p.name not in RESERVED)
+    # `digest/` is derived navigation (dca_catalog.digest), not OKF nodes — like the reserved index files.
+    return sorted(p for p in bundle.rglob("*.md")
+                  if p.name not in RESERVED and p.relative_to(bundle).parts[0] != DIGEST_DIR)
 
 
 def _links(text: str) -> list[str]:

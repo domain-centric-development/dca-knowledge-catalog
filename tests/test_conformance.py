@@ -39,7 +39,8 @@ def _split_frontmatter(text: str) -> tuple[dict, str]:
 
 
 def _concept_files(bundle: Path) -> list[Path]:
-    return [p for p in bundle.rglob("*.md") if p.name not in RESERVED]
+    # digest/ is derived navigation, not OKF nodes (dca_catalog.digest)
+    return [p for p in bundle.rglob("*.md") if p.name not in RESERVED and p.relative_to(bundle).parts[0] != "digest"]
 
 
 def test_counts(bundle: Path):

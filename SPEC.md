@@ -13,7 +13,8 @@ file you can read it; if you can `git clone` a repo you can ship it.*
   delimited by `---`. The only mandatory frontmatter field is **`type`** — a
   short, self-explanatory string.
 - Reserved filenames: **`index.md`** (directory listing for progressive
-  disclosure), **`log.md`** (changelog), and **`index-compact.md`** (DCA retrieval extension).
+  disclosure), **`log.md`** (changelog), and **`index-compact.md`** (DCA retrieval extension). The folder
+  **`digest/`** is a second DCA retrieval extension: navigation derived from `recipe/`, not concept documents.
 - Concepts link to each other with standard markdown links. This catalog uses
   **bundle-relative** targets (leading `/`, e.g. `/marker/port-out/repository.md`).
 - Recommended frontmatter: `title`, `description`/body, `resource` (canonical URI
@@ -274,6 +275,12 @@ commit would make every commit that lands sources and bundle together stale unde
 
 `rule/index-compact.md` contains id, title, short selects/checks excerpts, languages, status and maturity. Search the id's
 row before reading the full node. Excerpts are routing aids; full selection/check and caveats remain authoritative.
+
+`digest/` holds one file per recipe with steps — the recipe's opening sentence, the first sentence of each step and
+the templates it fills in (title, opening sentence, the language files by path, never their code) — and
+`digest/index.md`, one line per digested recipe. It serves whoever plans a change: pick the kinds, read their
+digests, cite the recipe node by its path, open the full recipe only for a decision the digest leaves open. Derived
+from the bundle's recipe nodes on every run (`dca_catalog.digest`); no frontmatter, not linted, not counted.
 Shared rules include extracted C# expressions under `.NET reading`; .NET-only rules include C# evidence too.
 Nodes over 16,000 bytes retain their full text and gain fence-aware level-three evidence slices under `evidence/`.
 Slice paths derive from parent identity and heading, not mutable rule titles. A slice must be read with parent

@@ -137,6 +137,8 @@ document acquired an outward reference: fix it there.
   `with*` method, Spring FQN and public `DcaArchitecture` method appears.
 - `linker.py` — string-based cross-linking (rule↔marker, section→marker, rule→reference),
   sorted for determinism.
+- `digest.py` — derives `digest/` from the bundle's recipe nodes after they are written: per recipe its opening
+  sentence, each step's first sentence and its templates by path; navigation, not nodes (no frontmatter, not linted).
 - `generate.py` — orchestrates; zone-aware (rebuilds the generated zone, preserves the
   authored extensible zone); writes `index.md` per directory + `log.md`; mirrors to the plugin.
 - `lint.py` — mechanical health check on a built bundle: broken links (all zones), stale
