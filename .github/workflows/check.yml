@@ -1,8 +1,8 @@
 name: check
 
 # Freshness + health gate for the generated OKF knowledge catalog.
-# The generator reads its sources from sibling checkouts (dca-guide, dca-java, dca-dotnet) and
-# mirrors into dca-marketplace, so the job recreates that layout: this repository and the four
+# The generator reads its sources from sibling checkouts (dca-guide, dca-java, dca-dotnet, dca-rust)
+# and mirrors into dca-marketplace, so the job recreates that layout: this repository and the five
 # siblings side by side under one parent directory, then runs scripts/check.sh
 # (generate -> lint -> tests -> released rule ids -> mirror equality -> freshness).
 #
@@ -38,6 +38,10 @@ jobs:
           fetch-depth: 0
           repository: domain-centric-development/dca-dotnet
           path: dca-dotnet
+      - uses: actions/checkout@v4
+        with:
+          repository: domain-centric-development/dca-rust
+          path: dca-rust
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
