@@ -7,7 +7,7 @@
 - [domain-services-with-data-dependencies/](domain-services-with-data-dependencies/index.md) (8)
 - [e2e-testing/](e2e-testing/index.md) (12)
 - [elements/](elements/index.md) (5)
-- [factory/](factory/index.md) (19)
+- [factory/](factory/index.md) (20)
 - [integration-patterns/](integration-patterns/index.md) (12)
 - [jwt-implementation-guide/](jwt-implementation-guide/index.md) (19)
 - [language-mappings/](language-mappings/index.md) (11)

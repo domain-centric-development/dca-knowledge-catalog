@@ -1,5 +1,5 @@
 {
-  "bundle_sha256": "c12edf882551e586b758983b8a7f07bc51fea1569bddc25006a76fe0471b2ad7",
+  "bundle_sha256": "27995e315f174e2186f7c93a58aac567c1d98a2be161f3ceebb063adeb3ac362",
   "counts": {
     "Decision": 37,
     "Guide": 21,
@@ -10,7 +10,7 @@
     "Recipe": 29,
     "Reference": 325,
     "Rule": 155,
-    "Section": 213,
+    "Section": 214,
     "Template": 51
   },
   "digest_algorithm": "sha256:sorted-path-NUL-resource-normalized-content-NUL",
@@ -34,8 +34,8 @@
       "source_sha256": "8c3c36a09c28400d18af98b62ba4bfbe3955db82283ff58119df01f9fd7f3cad"
     },
     "dca-guide": {
-      "revision": "6ac0a55638bf1cd12c74f2613db542248511d074",
-      "source_sha256": "7296d24f03b336de54a74eadac5a2f1b02301b7745fc218aedffce4e060a42d2"
+      "revision": "87b402537e2a28c80e41dc2ec4d5d5daa385209e",
+      "source_sha256": "e01afdd5ea9211561ef02123154d95daa78144058e436364b6fb4cc7eb72ea47"
     },
     "dca-java": {
       "revision": "58292ecb7421fc17b56ed4d8f11499f897e0a914",
