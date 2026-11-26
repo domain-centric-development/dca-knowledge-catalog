@@ -10,7 +10,7 @@ enforced_by: "ContextMapRules#DCA-MAP-011"
 status: enforced
 maturity: released
 rule_set: contextmap
-implementations: [java, dotnet]
+implementations: [java, dotnet, rust]
 resource: dca-java/dca-archunit/src/main/java/dev/domaincentric/dca/archunit/rules/ContextMapRules.java
 tags: [contextmap, archunit]
 resource_dotnet: dca-dotnet/src/DomainCentric.ArchRules/Rules/ContextMapRules.cs
@@ -34,11 +34,11 @@ No class below the source context's package depends on a class in the target con
 
 ## Rust reading
 
-Unpublished (dca-rust); planned, not yet implemented. **Held by** a test, reformulated for Rust (graph-test).
+Unpublished (dca-rust); the suite implements it. **Held by** a test, reformulated for Rust (graph-test, source-test).
 
-**Selection.** Every Cargo dependency of a context's crate on another context's api crate.
+**Selection.** Every normal Cargo dependency of a context's crate on another context's api or events crate, and every path its modules name into such a crate, with the channel the path lies in (the events crate: events; the api crate: api).
 
-**Check.** The source context declares an upstreams entry for that context and channel.
+**Check.** The declaring crate of the source context carries an upstreams entry for the target context - for a path, one whose via names that channel. Planned entries count as declared. Dependencies on a foreign context's other crates are not reported by this rule. Paths are read from use declarations - those inside function bodies and blocks too, whose scope is approximated by the whole module - and from every other item, the arguments of vec!, matches!, assert!, assert_eq!, assert_ne!, debug_assert!, debug_assert_eq!, debug_assert_ne!, format!, write!, writeln!, print!, println!, eprint!, eprintln! and panic! parsed as expressions (and the pattern of matches!). Not seen: paths inside any other macro invocation, and arguments of those macros that do not parse as expressions.
 
 ## Implementation
 

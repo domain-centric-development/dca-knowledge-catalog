@@ -34,11 +34,11 @@ The slices form no dependency cycle - no two modules' domain models depend on ea
 
 ## Rust reading
 
-Unpublished (dca-rust); held without a test of the suite. **Held by** the compiler (workspace).
+Unpublished (dca-rust); the suite implements it. **Held by** a test, reformulated for Rust (workspace, source-test).
 
-**Selection.** The domain crates of all contexts.
+**Selection.** One slice per top-level module of every domain crate; the items of the crate root belong to no slice.
 
-**Check.** Cargo refuses a dependency cycle between crates, and DCA-STR-004 refuses any edge between two contexts' domains.
+**Check.** The slices form no dependency cycle through the paths their modules name. Between the domain crates of two contexts Cargo refuses a cycle and DCA-STR-004 refuses any edge; inside one crate modules may name each other both ways, so the crate is sliced. Submodules of one top-level module form one slice. Paths are read from use declarations - those inside function bodies and blocks too, whose scope is approximated by the whole module - and from every other item, the arguments of vec!, matches!, assert!, assert_eq!, assert_ne!, debug_assert!, debug_assert_eq!, debug_assert_ne!, format!, write!, writeln!, print!, println!, eprint!, eprintln! and panic! parsed as expressions (and the pattern of matches!). Not seen: paths inside any other macro invocation, and arguments of those macros that do not parse as expressions.
 
 ## Implementation
 

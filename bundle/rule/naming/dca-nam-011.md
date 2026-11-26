@@ -36,9 +36,9 @@ Each resides in <module>.adapter.incoming.<web>.. of some module root - all thre
 
 Unpublished (dca-rust); the suite implements it. **Held by** a lint or a test (source-test).
 
-**Selection.** Structs whose name ends with ViewModel.
+**Selection.** Structs and enums whose name ends with ViewModel.
 
-**Check.** Each sits in the incoming module of an adapters crate, in its configured web submodule.
+**Check.** Each sits in the incoming module of an adapters crate, in its submodule web (web-module).
 
 ## Implementation
 

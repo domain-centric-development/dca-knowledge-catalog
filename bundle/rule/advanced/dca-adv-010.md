@@ -38,7 +38,7 @@ Unpublished (dca-rust); the suite implements it. **Held by** a lint or a test (s
 
 **Selection.** Types that implement DomainService.
 
-**Check.** Each sits in a domain crate.
+**Check.** Each sits in a domain crate, the shared kernel's included.
 
 ## Implementation
 

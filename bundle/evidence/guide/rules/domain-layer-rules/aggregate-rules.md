@@ -17,7 +17,7 @@ evidence_for: "/guide/rules/domain-layer-rules.md#aggregate-rules"
 - One transaction modifies one aggregate only
 - Eventual consistency between aggregates
 - Delete aggregate deletes all contained entities
-- Never inject repositories or remote services into aggregates. Use cases retrieve facts; domain services calculate over supplied snapshots. A callback parameter does not make external-data responsibility belong on the aggregate.
+- Never inject repositories or remote services into aggregates, and never hold a domain gateway there — a gateway reaches the aggregate only as a parameter of the method that needs it. Use cases retrieve facts; domain services calculate over supplied snapshots. A callback parameter does not make external-data responsibility belong on the aggregate.
 - Every change of state is a method of the root, named after what it means (`complete()`, `reopen()`). No adapter
   writes a lifecycle field — a status, a delivered flag, an applied mark — straight into storage: such a change has no
   guard and raises no event, and the state now has two ways in. The repository's adapter writes only what the
@@ -27,4 +27,4 @@ evidence_for: "/guide/rules/domain-layer-rules.md#aggregate-rules"
   from the aggregate the first time a rule changes
 - Two factories, two purposes: `create(...)` enforces creation invariants and registers the creation event; `reconstitute(...)` rebuilds a stored aggregate from persisted state and registers nothing. Persistence adapters use only the latter — rebuilding through `create` publishes a phantom creation on the next save
 - Domain events leave the aggregate through one call, `DomainEventPublisher.publishAndClearEvents(aggregate)`, after the save: dispatch everything, clear only when every listener returned. Iterating `domainEvents()` and calling `publish` per event is not the sanctioned form
-- Protect against lost updates with optimistic concurrency: version field on the root, incremented per state change; persistence rejects saves with a stale expected version
+- Protect against lost updates with optimistic concurrency: version field on the root, incremented per state change; persistence rejects saves with a stale expected version. The refusal is a conflict of the repository's save, not a failure of the domain: nothing was written, the caller loads the aggregate again and decides (in Rust a `PortError` of the kind `Conflict`)

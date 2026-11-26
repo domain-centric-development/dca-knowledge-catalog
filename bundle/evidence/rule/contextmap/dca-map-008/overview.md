@@ -25,11 +25,11 @@ Placement, whatever the status: no class below the declaring context's package o
 
 ## Rust reading
 
-Unpublished (dca-rust); planned, not yet implemented. **Held by** a test, reformulated for Rust (workspace, graph-test, source-test).
+Unpublished (dca-rust); the suite implements it. **Held by** a test, reformulated for Rust (workspace, graph-test, source-test).
 
-**Selection.** Every upstreams entry with translation = acl.
+**Selection.** Every upstreams entry with translation = acl towards an existing other context, reading via and, for the translation site, the status.
 
-**Check.** Only the context's adapters crate depends on the target's api crate; within it, the api channel is named only in the outgoing module and the events channel only in the incoming module.
+**Check.** No crate of the declaring context other than its adapters crate has a normal dependency on the target's api or events crate; within the adapters crate, a path into the api channel sits only in the outgoing module and a path into the events channel only in the incoming module, for the channels the entry names. For an implemented entry, each channel the target publishes as a crate also has its translation site: some module on the matching side (outgoing for api, incoming for events) of an adapters crate of the context names both a path into that channel and a path into a crate of its own context with layer domain or application - the module stands for Java's class -, or two modules of that side share it: one names the channel, the other its own domain or application, and one of the two names the other (a listener and its translator). Whether the adapter translates beyond naming both is not established. Paths are read from use declarations - those inside function bodies and blocks too, whose scope is approximated by the whole module - and from every other item, the arguments of vec!, matches!, assert!, assert_eq!, assert_ne!, debug_assert!, debug_assert_eq!, debug_assert_ne!, format!, write!, writeln!, print!, println!, eprint!, eprintln! and panic! parsed as expressions (and the pattern of matches!). Not seen: paths inside any other macro invocation, and arguments of those macros that do not parse as expressions.
 
 ## Implementation
 

@@ -34,11 +34,11 @@ The slices form no dependency cycle between modules' incoming adapters. Slices a
 
 ## Rust reading
 
-Unpublished (dca-rust); held without a test of the suite. **Held by** the compiler (workspace).
+Unpublished (dca-rust); the suite implements it. **Held by** a test, reformulated for Rust (workspace, source-test).
 
-**Selection.** The adapters crates of all contexts.
+**Selection.** One slice per module directly below the incoming module of every adapters crate; items of the incoming module itself belong to no slice.
 
-**Check.** Cargo refuses a dependency cycle between crates. Incoming and outgoing adapters of one context share a crate; a cycle between them is DCA-HEX-006's.
+**Check.** The slices form no dependency cycle through the paths their modules name. Cargo refuses a cycle between crates; inside one crate the compiler allows it. A path from the incoming into the outgoing module is DCA-HEX-006's. Paths are read from use declarations - those inside function bodies and blocks too, whose scope is approximated by the whole module - and from every other item, the arguments of vec!, matches!, assert!, assert_eq!, assert_ne!, debug_assert!, debug_assert_eq!, debug_assert_ne!, format!, write!, writeln!, print!, println!, eprint!, eprintln! and panic! parsed as expressions (and the pattern of matches!). Not seen: paths inside any other macro invocation, and arguments of those macros that do not parse as expressions.
 
 ## Implementation
 

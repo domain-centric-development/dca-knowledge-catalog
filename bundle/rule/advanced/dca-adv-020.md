@@ -36,7 +36,7 @@ At least one parameter of the method carries the aggregate-root or the entity ro
 
 Unpublished (dca-rust); the suite implements it. **Held by** a lint or a test (source-test).
 
-**Selection.** pub methods of types that implement DomainService.
+**Selection.** pub methods with a receiver of types that implement DomainService. A type's methods are, as Java reads a class's: its inherent methods and the methods of its impls of workspace traits; impls of std, core, external and building-block traits are not read.
 
 **Check.** At least one parameter is, by value or by reference, a type that implements AggregateRoot or Entity.
 

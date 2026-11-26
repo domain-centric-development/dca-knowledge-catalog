@@ -36,7 +36,7 @@ The interface is assignable to IntegrationEvent, directly or through another int
 
 Unpublished (dca-rust); the suite implements it. **Held by** a lint or a test (source-test).
 
-**Selection.** Traits in the events module of every api crate.
+**Selection.** Traits in every events crate.
 
 **Check.** Each carries the IntegrationEvent role.
 

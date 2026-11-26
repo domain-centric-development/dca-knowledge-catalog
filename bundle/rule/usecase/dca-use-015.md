@@ -36,7 +36,7 @@ No instance field - inherited ones included, walked through raw type and generic
 
 Unpublished (dca-rust); the suite implements it. **Held by** a lint or a test (visibility, source-test).
 
-**Selection.** Structs in application crates whose name ends with Result.
+**Selection.** Structs in application crates whose name ends with Result. Layers are read from crates with a layer (one crate per layer); in the two-crate form - a context crate without a layer whose layers are top-level modules - this rule reads no layer.
 
 **Check.** No field type, through generic arguments and into other application structs, implements AggregateRoot or Entity.
 

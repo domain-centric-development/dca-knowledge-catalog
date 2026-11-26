@@ -10,7 +10,7 @@ enforced_by: "StrategicPatternRules#DCA-STR-001"
 status: informational
 maturity: released
 rule_set: strategic
-implementations: [java, dotnet]
+implementations: [java, dotnet, rust]
 resource: dca-java/dca-archunit/src/main/java/dev/domaincentric/dca/archunit/rules/StrategicPatternRules.java
 tags: [strategic, archunit]
 resource_dotnet: dca-dotnet/src/DomainCentric.ArchRules/Rules/StrategicPatternRules.cs
@@ -34,11 +34,11 @@ Diagnostic - reports each discovered context's name, package and description and
 
 ## Rust reading
 
-Unpublished (dca-rust); planned, not yet implemented. **Held by** a lint or a test (graph-test).
+Unpublished (dca-rust); the suite implements it. **Held by** a lint or a test (graph-test).
 
-**Selection.** Every crate whose [package.metadata.dca] carries a context.
+**Selection.** Every crate whose [package.metadata.dca] carries a context or shared-kernel = true.
 
-**Check.** Informational - lists each context with its crates and the shared kernel, and never fails.
+**Check.** Informational - lists each context with its crates and their layers, and the shared kernel's crates with their layers, and never fails.
 
 ## Implementation
 

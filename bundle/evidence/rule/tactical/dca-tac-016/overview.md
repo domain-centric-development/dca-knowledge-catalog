@@ -27,7 +27,7 @@ The aggregate is read from the type argument the interface binds: the first argu
 
 Unpublished (dca-rust); the suite implements it. **Held by** a lint or a test (trait-bound, source-test).
 
-**Selection.** Traits with the repository role whose name ends with Repository.
+**Selection.** Traits with the repository role (through Repository<T>) whose name ends with Repository.
 
 **Check.** The bound Repository<T: AggregateRoot> makes a repository for anything but a root unkompilable. The source test checks the name: the trait is named after the type it binds plus Repository.
 

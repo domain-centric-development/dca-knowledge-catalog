@@ -36,7 +36,7 @@ Each resides in an adapter package of some module root (<module>.adapter..), inc
 
 Unpublished (dca-rust); the suite implements it. **Held by** a lint or a test (source-test).
 
-**Selection.** Structs and enums whose name ends with Dto.
+**Selection.** Structs, enums and traits whose name ends with Dto.
 
 **Check.** Each sits in an adapters crate.
 

@@ -38,7 +38,7 @@ Unpublished (dca-rust); the suite implements it. **Held by** a lint or a test (t
 
 **Selection.** Types that implement DomainEvent.
 
-**Check.** The trait requires occurred_at(); the source test checks that a field of one of the configured timestamp types (by default the building blocks' Timestamp) backs it.
+**Check.** The trait requires occurred_on(); the source test checks that a field whose type names one of the configured timestamp types ([workspace.metadata.dca] timestamp-types; Timestamp, SystemTime, DateTime and OffsetDateTime by default), generic arguments included (Option<Timestamp>), backs it - on an enum, in every variant or through a variant that carries an event type of its own.
 
 ## Implementation
 

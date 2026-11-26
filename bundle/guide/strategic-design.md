@@ -12,6 +12,9 @@ tags: [guide, guide]
 - **Open Host Service** - Published integration API
 - **Published Language** - Well-documented shared protocol
 
+Where the boundaries between contexts go, and how to find them by event storming, is in
+[Finding the bounded contexts](/guide/finding-contexts.md).
+
 ## Sections
 
 - [Shared Kernel Pattern (Strategic DDD)](/guide/strategic-design/shared-kernel-pattern-strategic-ddd.md)

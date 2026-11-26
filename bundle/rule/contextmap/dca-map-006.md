@@ -10,7 +10,7 @@ enforced_by: "ContextMapRules#DCA-MAP-006"
 status: enforced
 maturity: released
 rule_set: contextmap
-implementations: [java, dotnet]
+implementations: [java, dotnet, rust]
 resource: dca-java/dca-archunit/src/main/java/dev/domaincentric/dca/archunit/rules/ContextMapRules.java
 tags: [contextmap, archunit]
 resource_dotnet: dca-dotnet/src/DomainCentric.ArchRules/Rules/ContextMapRules.cs
@@ -34,11 +34,11 @@ The set of declared edges 'context :: channel' equals the set of allowedDependen
 
 ## Rust reading
 
-Unpublished (dca-rust); planned, not yet implemented. **Held by** a test, reformulated for Rust (graph-test).
+Unpublished (dca-rust); the suite implements it. **Held by** a test, reformulated for Rust (graph-test).
 
-**Selection.** Every context with upstreams entries.
+**Selection.** Every declaring crate with its upstreams entries towards existing other contexts, planned ones included, and every normal Cargo dependency of the context's crates on another context's api or events crate.
 
-**Check.** The declared edges equal the Cargo dependencies of the context's crates on another context's api crate. Cargo.toml is the module declaration in Rust; there is no second one to compare.
+**Check.** The declared upstream contexts equal the contexts whose api or events crate a crate of the context depends on: a declared upstream no crate depends on is reported on the declaring crate, a dependency on an undeclared one on the depending crate. Cargo.toml is the module declaration in Rust; there is no second one to compare, and a dependency names a crate, not a channel - the channels are DCA-MAP-007's and DCA-MAP-011's.
 
 ## Implementation
 

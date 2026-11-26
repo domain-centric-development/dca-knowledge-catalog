@@ -10,7 +10,7 @@ enforced_by: "UseCaseRules#DCA-USE-021"
 status: enforced
 maturity: experimental
 rule_set: usecase
-implementations: [java, dotnet]
+implementations: [java, dotnet, rust]
 resource: dca-java/dca-archunit/src/main/java/dev/domaincentric/dca/archunit/rules/UseCaseRules.java
 tags: [usecase, archunit]
 resource_dotnet: dca-dotnet/src/DomainCentric.ArchRules/Rules/UseCaseRules.cs
@@ -36,11 +36,11 @@ Every instance field - declared or inherited from a superclass - is final. Stati
 
 ## Rust reading
 
-Unpublished (dca-rust); planned, not yet implemented. **Held by** a lint or a test (source-test).
+Unpublished (dca-rust); the suite implements it. **Held by** a lint or a test (source-test).
 
-**Selection.** Types that implement an input port (a trait extending UseCase).
+**Selection.** Types that implement an input port (a trait extending InputPort or UseCase).
 
-**Check.** No method of their impls takes &mut self, and no field holds interior mutability (Cell, RefCell, Mutex, RwLock, an atomic). Planned: the suite does not implement it yet.
+**Check.** No method of their impls takes &mut self, and no field holds interior mutability (Cell, RefCell, Mutex, RwLock, an atomic).
 
 ## Implementation
 

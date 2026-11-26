@@ -14,7 +14,7 @@ without changing the result.
 
 | Stage | Reads | Writes |
 |---|---|---|
-| plan | the story, the project description, the glossary and the generated context map if present | `.dca-factory/runs/<story>/plan.md` |
+| plan | the story, the project description, the story's context's glossary and the generated context map if present | `.dca-factory/runs/<story>/plan.md` |
 | test | the story, `plan.md` and the files it names | `.dca-factory/runs/<story>/tests.md` — with the criterion-to-test table |
 | build | the story, `plan.md`, `tests.md` and the files they name | `.dca-factory/runs/<story>/build.md` |
 | tidy | the story, `plan.md`, `build.md`, the files the story changed | `.dca-factory/runs/<story>/tidy.md` |
@@ -30,9 +30,11 @@ merge changes one of the story's own tests, the record of it failing is about th
 goes back to its test stage, which records the merged test as it now is, before build and tidy run again —
 never as a question to a person.
 
-**The builder stages share one context, the judge never the builder's.** By default plan, test, build
-and tidy run one after another in a single context, each still writing its own file and each still
-gated. That costs less, because each stage builds on what the one before read instead of reading it
+**The builder stages share one context, the judge never the builder's.** By default plan, test and
+build run one after another in a single context, each still writing its own file and each still gated.
+After the build gate the review perspectives read the built change, each in a context of its own; then
+tidy continues the builder's context where the tool can resume a session — a fresh one where it cannot —
+and fixes the review findings of its change. That costs less, because each stage builds on what the one before read instead of reading it
 again. What it gives up is that the build stage knows how the tests were written. The gate compensates
 for that: it binds the red proof to the tests as they were seen failing, and a check outside the shared
 context confirms that the red proof exists and runs the build and tidy gates again. The judge starts in

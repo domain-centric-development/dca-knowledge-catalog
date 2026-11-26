@@ -27,11 +27,11 @@ A selected method that - itself or a method of the same class it reaches through
 
 ## Rust reading
 
-Unpublished (dca-rust); planned, not yet implemented. **Held by** a test, reformulated for Rust (source-test).
+Unpublished (dca-rust); the suite implements it. **Held by** a test, reformulated for Rust (trait-bound, source-test).
 
-**Selection.** Functions in every crate registered as event listener by the configured listener preset.
+**Selection.** Types that implement the building-block trait EventListener<E, U> - a listener that reacts inside the publishing transaction, reaching its output ports through the unit U - and not TransactionalEventListener<E>. What reaches an input port: a field whose type, through generic arguments and the bounds of the struct and of its impl blocks, names a trait that carries the input-port role or a type that implements one; in the body of its on method, a parameter, a written-out local, a field of self of such a type, a field of a parameter whose type is a struct of the workspace holding one, and any path that names one.
 
-**Check.** A listener that calls an input port runs after the commit in its own transaction, as the preset expresses it. Rust has no common listener attribute; without a preset nothing is selected.
+**Check.** No such listener reaches an input port: a listener that drives a use case implements TransactionalEventListener<E>, so it is delivered after the commit, in a transaction of its own. Rust has no listener annotation; the two building-block traits are the declaration. A call through a helper of the listener's own is not followed.
 
 ## Implementation
 

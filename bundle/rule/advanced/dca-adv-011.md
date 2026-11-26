@@ -36,9 +36,9 @@ Direct or meta-annotations: types prohibit injectable, persistenceEntity and tra
 
 Unpublished (dca-rust); the suite implements it. **Held by** a lint or a test (workspace, source-test).
 
-**Selection.** Types that implement DomainService in a domain crate.
+**Selection.** Types that implement DomainService in a domain crate, the shared kernel's included.
 
-**Check.** No derive and no attribute from the configured framework crates (persistence, web, injection) on the type or its fields. A domain crate that does not depend on such a crate cannot name the derive at all (DCA-ONI-002); the source test holds the case where the project allows the crate in the domain.
+**Check.** No derive and no attribute from the configured framework crates (persistence, web, injection) on the type, its fields, its variants, its impl blocks or their methods. A domain crate that does not depend on such a crate cannot name the derive at all (DCA-ONI-002); the source test holds the case where the project allows the crate in the domain.
 
 ## Implementation
 

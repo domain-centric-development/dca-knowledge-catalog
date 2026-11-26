@@ -36,7 +36,7 @@ No instance state, including inherited state, arrays and nested generic argument
 
 Unpublished (dca-rust); the suite implements it. **Held by** a lint or a test (source-test).
 
-**Selection.** Types that implement Value.
+**Selection.** Types that implement Value. Names resolve as the compiler resolves them: a use inside a function body counts for the module only where the module neither declares nor imports the name, and a glob over an enum (use Seal::*;) brings in its variants only.
 
 **Check.** No field type, through generic arguments, is a type that implements Entity or AggregateRoot.
 

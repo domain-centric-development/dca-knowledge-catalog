@@ -36,7 +36,7 @@ Each resides in an application package of some module root (<module>.application
 
 Unpublished (dca-rust); the suite implements it. **Held by** a lint or a test (source-test).
 
-**Selection.** Structs and enums whose name ends with Command.
+**Selection.** Structs and enums whose name ends with Command. Layers are read from crates with a layer (one crate per layer); in the two-crate form - a context crate without a layer whose layers are top-level modules - this rule reads no layer.
 
 **Check.** Each sits in an application crate.
 

@@ -10,7 +10,7 @@ enforced_by: "UseCaseRules#DCA-USE-022"
 status: enforced
 maturity: experimental
 rule_set: usecase
-implementations: [java, dotnet]
+implementations: [java, dotnet, rust]
 resource: dca-java/dca-archunit/src/main/java/dev/domaincentric/dca/archunit/rules/UseCaseRules.java
 tags: [usecase, archunit]
 resource_dotnet: dca-dotnet/src/DomainCentric.ArchRules/Rules/UseCaseRules.cs
@@ -36,11 +36,11 @@ The output type argument is none of String, Boolean, Byte, Short, Integer, Long,
 
 ## Rust reading
 
-Unpublished (dca-rust); planned, not yet implemented. **Held by** a lint or a test (source-test).
+Unpublished (dca-rust); the suite implements it. **Held by** a lint or a test (source-test).
 
-**Selection.** impl UseCase<I, O> blocks and the traits that extend UseCase<I, O>.
+**Selection.** impl UseCase<I> blocks, read for their Output type, and the traits that extend UseCase<I, Output = O>.
 
-**Check.** O, or the success type of a Result it names, is none of String, &str, bool, char or a numeric primitive. () passes - a command with nothing to answer -, and so does a container such as Vec<String>. Planned: the suite does not implement it yet.
+**Check.** O, or the success type of a Result it names, is none of String, &str, bool, char or a numeric primitive. () passes - a command with nothing to answer -, and so does a container such as Vec<String>.
 
 ## Implementation
 

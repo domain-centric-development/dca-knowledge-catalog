@@ -79,7 +79,7 @@ tags: [guide, section]
 - One transaction modifies one aggregate only
 - Eventual consistency between aggregates
 - Delete aggregate deletes all contained entities
-- Never inject repositories or remote services into aggregates. Use cases retrieve facts; domain services calculate over supplied snapshots. A callback parameter does not make external-data responsibility belong on the aggregate.
+- Never inject repositories or remote services into aggregates, and never hold a domain gateway there — a gateway reaches the aggregate only as a parameter of the method that needs it. Use cases retrieve facts; domain services calculate over supplied snapshots. A callback parameter does not make external-data responsibility belong on the aggregate.
 - Every change of state is a method of the root, named after what it means (`complete()`, `reopen()`). No adapter
   writes a lifecycle field — a status, a delivered flag, an applied mark — straight into storage: such a change has no
   guard and raises no event, and the state now has two ways in. The repository's adapter writes only what the
@@ -89,7 +89,7 @@ tags: [guide, section]
   from the aggregate the first time a rule changes
 - Two factories, two purposes: `create(...)` enforces creation invariants and registers the creation event; `reconstitute(...)` rebuilds a stored aggregate from persisted state and registers nothing. Persistence adapters use only the latter — rebuilding through `create` publishes a phantom creation on the next save
 - Domain events leave the aggregate through one call, `DomainEventPublisher.publishAndClearEvents(aggregate)`, after the save: dispatch everything, clear only when every listener returned. Iterating `domainEvents()` and calling `publish` per event is not the sanctioned form
-- Protect against lost updates with optimistic concurrency: version field on the root, incremented per state change; persistence rejects saves with a stale expected version
+- Protect against lost updates with optimistic concurrency: version field on the root, incremented per state change; persistence rejects saves with a stale expected version. The refusal is a conflict of the repository's save, not a failure of the domain: nothing was written, the caller loads the aggregate again and decides (in Rust a `PortError` of the kind `Conflict`)
 
 ### Domain Service Rules
 - Domain Service is stateless
@@ -105,6 +105,16 @@ tags: [guide, section]
   domain service: a decision belongs to the aggregate, or to the use case that asks the service
   (`DCA-ADV-021`, experimental; `DCA-ADV-019` holds the model's part of it, `DCA-HEX-012` the incoming
   adapter's)
+
+### Domain Gateway Rules
+- A domain gateway is an interface in the domain layer, implemented by an outgoing adapter. It supplies a fact the
+  model does not hold or a computation bound to a technology, and never writes to the outside
+- **The model receives a domain gateway only as a parameter.** A domain service or the use case calls the gateway,
+  or passes it to the model method that needs it — `Account.register(..., hasher)`. An aggregate, an entity, a value,
+  a factory or a specification never holds one in a field, never looks one up from a registry and never builds an
+  implementation: the dependency stays in the signature, and the model keeps no reference to the outside between
+  two calls. A registry the model asks for its services is the service-locator form DCA leaves out (`DCA-TAC-027`,
+  experimental)
 
 ### Domain Event Rules (Internal to Bounded Context)
 - Domain Events are immutable
@@ -241,6 +251,7 @@ adapter behind it does. Nothing above this line depends on the answer.
 - [Value Object Rules](/evidence/guide/rules/domain-layer-rules/value-object-rules.md)
 - [Aggregate Rules](/evidence/guide/rules/domain-layer-rules/aggregate-rules.md)
 - [Domain Service Rules](/evidence/guide/rules/domain-layer-rules/domain-service-rules.md)
+- [Domain Gateway Rules](/evidence/guide/rules/domain-layer-rules/domain-gateway-rules.md)
 - [Domain Event Rules (Internal to Bounded Context)](/evidence/guide/rules/domain-layer-rules/domain-event-rules-internal-to-bounded-context.md)
 - [Integration Event Rules (Cross-Bounded Context)](/evidence/guide/rules/domain-layer-rules/integration-event-rules-cross-bounded-context.md)
 - [Event Publishing Rules](/evidence/guide/rules/domain-layer-rules/event-publishing-rules.md)

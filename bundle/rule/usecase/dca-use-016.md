@@ -38,7 +38,7 @@ Unpublished (dca-rust); the suite implements it. **Held by** a lint or a test (s
 
 **Selection.** Types that implement an input port.
 
-**Check.** No field, parameter or generic bound names another input-port trait or a type that implements one.
+**Check.** No field and no parameter of its methods names another input-port trait or a type that implements one, read with the generics of the type, of its impl blocks and of the method (a generic field or parameter stands for its bounds); the building blocks' role traits are not counted.
 
 ## Implementation
 

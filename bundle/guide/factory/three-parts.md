@@ -45,7 +45,7 @@ delivered, and by whom, needs no tool: the front matter says it, and a `grep` li
 code, user and operations guides — written after the code, by people and by the stage that documents
 a story, which writes only what the code confirms. The rule of thumb: an intention that need not be
 built yet goes to `product/`; a statement the code could show goes to `docs/`. A context's glossary
-belongs to its spec — the language of what holds — not to the code's folders. Where the two places meet — the designed map against a map generated from
+belongs to its spec — the language of what holds — not to the code's folders, and not to the designed domain. Where the two places meet — the designed map against a map generated from
 the code — a difference is a finding, not a duplicate: a context planned and not built yet, or built
 without having been designed.
 

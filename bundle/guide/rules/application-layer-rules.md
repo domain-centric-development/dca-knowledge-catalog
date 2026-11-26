@@ -18,6 +18,12 @@ tags: [guide, section]
   API is named after a field it writes (`setLimit`, `updateStatus`); it is named after what the change means
   (`RaiseLimit`, `GrantInitialLimit`), with the verb from the glossary
 - Use case implements Input Port interface
+- A use case is built once, by the composition root, and lives as long as the program: a singleton that keeps no
+  state between calls (`DCA-USE-021`). So is every adapter behind a port — a repository, a store, a publisher, a
+  gateway. Per call there is only the transaction: what a call needs of it, the ports bound to that transaction, is
+  lent from the one adapter (a borrow, or a thin view pairing the adapter with the open transaction), never a new
+  adapter. Nothing is created, copied or cloned per call (in Rust `DCA-RS-009`, experimental, reports a use case that
+  clones itself or builds an adapter in its own body)
 - Use case orchestrates domain objects
 - Use case is thin, delegates to domain
 - A use case keeps no state between calls: what it holds is set once, by its constructor — the ports and services

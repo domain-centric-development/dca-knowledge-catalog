@@ -36,9 +36,9 @@ Each resides in an application package of some module root (<module>.application
 
 Unpublished (dca-rust); the suite implements it. **Held by** a lint or a test (source-test).
 
-**Selection.** Structs and enums whose name ends with Result and that do not implement Value. std's Result is not a declaration and is never selected.
+**Selection.** Structs and enums whose name ends with Result and that do not implement Value. std's Result is not a declaration and is never selected. Layers are read from crates with a layer (one crate per layer); in the two-crate form - a context crate without a layer whose layers are top-level modules - this rule reads no layer.
 
-**Check.** Each sits in an application crate. An enum in a domain crate that a domain operation returns is a domain outcome and is exempt.
+**Check.** Each sits in an application crate. Every enum in a domain crate is exempt, as in Java: an enum there is a domain outcome.
 
 ## Implementation
 

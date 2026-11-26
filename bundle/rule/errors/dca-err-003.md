@@ -36,7 +36,7 @@ Each extends UseCaseException - a failure an input port declares, raised by the 
 
 Unpublished (dca-rust); the suite implements it. **Held by** a test, reformulated for Rust (source-test).
 
-**Selection.** Types in every application crate that implement std::error::Error and not DomainFailure.
+**Selection.** Types in every application crate that implement std::error::Error or carry a derive [workspace.metadata.dca] error-derives lists (thiserror::Error by default), and not DomainFailure. Layers are read from crates with a layer (one crate per layer); in the two-crate form - a context crate without a layer whose layers are top-level modules - this rule reads no layer.
 
 **Check.** Each implements UseCaseFailure or OutputPortFailure. Implementing only the classification traits PortFailure or InputPortFailure does not count: a type implements the leaf it is.
 

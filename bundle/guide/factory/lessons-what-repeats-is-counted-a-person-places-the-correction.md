@@ -30,3 +30,35 @@ none of it; the skill that owns the place does.
 **A place is held to its effect.** An answered lesson is not asked again — unless its signal comes
 back in three more stories. Then the place did not hold, and the lesson returns with the place it was
 given. *Not now* returns once the evidence has grown; *never* does not return.
+
+### What is left lying is cleaned up
+
+A lesson stops new findings of a class; it does not remove the old ones. Where the open findings of one class in one
+bounded context reach `cleanup.after` (10 by default), the factory drafts one task under the `cleanup` epic that
+closes them and names the rule the code should follow — the place the class's lesson chose, the project's
+instructions where they already say it. At most `cleanup.open` (3) such drafts wait at a time, the largest class
+first; a person releases one like any task. `lessons --cleanup` lists the candidates without writing. The site is
+cleaned before an agent copies what lies there.
+
+A row names where its finding was seen; the plan finds it in today's code, and one no longer there is closed with the
+rest, listed as already fixed. A row whose fix would change what an actor sees stays open and becomes a story. In a
+task that cleans a test class, a helper may move into the test support and a duplicate test may go, as long as every
+assertion is still made.
+
+### What the factory knows, it writes itself
+
+The list of files a stage changed is the factory's to know: the gate after the stage writes it into the hand-over,
+and the stage writes only why. A refused architecture suite names the rules its failing test cases carry — the same
+`DCA-…` ids in every language's report — so a lesson forms per rule. Linters run under `lint:` as a check of their
+own, named by their command, never chained into the rule suite; the build and tidy stages run it in their own gate
+and correct what it finds.
+
+### Findings that are worth a row
+
+The reviewers write only findings anchored in a rule — a line of the project's instructions, a rule of the method, a
+glossary word — on the story's own lines; none is a good result, a matter of taste is no finding, and a finding the
+project already holds open is referenced, not written again. Tidy marks a review finding of its change `fixed-by-tidy`
+or leaves it `open` with a reason; the judge checks the fixed ones, and a claimed fix that was not made is a major.
+Lessons count every row, open counts and cleanup only `open` ones; a finding made in a cleanup task feeds no lesson of
+the class it cleans. An applied answer leaves a story's review standing, and the gate before a stage ignores that
+stage's stale hand-over.

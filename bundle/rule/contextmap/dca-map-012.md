@@ -10,7 +10,7 @@ enforced_by: "ContextMapRules#DCA-MAP-012"
 status: enforced
 maturity: released
 rule_set: contextmap
-implementations: [java, dotnet]
+implementations: [java, dotnet, rust]
 resource: dca-java/dca-archunit/src/main/java/dev/domaincentric/dca/archunit/rules/ContextMapRules.java
 tags: [contextmap, archunit]
 resource_dotnet: dca-dotnet/src/DomainCentric.ArchRules/Rules/ContextMapRules.cs
@@ -34,11 +34,11 @@ context() names an existing bounded context and is not the declaring context its
 
 ## Rust reading
 
-Unpublished (dca-rust); planned, not yet implemented. **Held by** a test, reformulated for Rust (graph-test).
+Unpublished (dca-rust); the suite implements it. **Held by** a test, reformulated for Rust (graph-test).
 
-**Selection.** Every partnerships entry.
+**Selection.** Every partnerships entry of every declaring crate, reading context.
 
-**Check.** It names an existing context, not itself, and the target declares the partnership back.
+**Check.** It names a context some crate declares, not the declaring one, and the target's declaring crate carries a partnerships entry naming the declaring context in turn. A partnership grants no dependency.
 
 ## Implementation
 

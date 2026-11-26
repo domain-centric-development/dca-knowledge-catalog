@@ -36,7 +36,7 @@ None resides in <module>.domain.. of any module root. Classes implementing an ou
 
 Unpublished (dca-rust); the suite implements it. **Held by** a lint or a test (source-test).
 
-**Selection.** Traits in every crate that carry the output-port role.
+**Selection.** Traits in every crate that carry the output-port role. Layers are read from crates with a layer (one crate per layer); in the two-crate form - a context crate without a layer whose layers are top-level modules - this rule reads no layer.
 
 **Check.** None sits in a domain crate. A domain crate sees the building blocks and could declare one; the compiler does not refuse it.
 

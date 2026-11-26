@@ -10,7 +10,7 @@ enforced_by: "StrategicPatternRules#DCA-STR-010"
 status: informational
 maturity: released
 rule_set: strategic
-implementations: [java, dotnet]
+implementations: [java, dotnet, rust]
 resource: dca-java/dca-archunit/src/main/java/dev/domaincentric/dca/archunit/rules/StrategicPatternRules.java
 tags: [strategic, archunit]
 resource_dotnet: dca-dotnet/src/DomainCentric.ArchRules/Rules/StrategicPatternRules.cs
@@ -28,7 +28,7 @@ Nothing is asserted. Whether a consumed integration event is translated into the
 
 ## Rust reading
 
-Unpublished (dca-rust); planned, not yet implemented. **Held by** a lint or a test.
+Unpublished (dca-rust); the suite implements it. **Held by** a lint or a test.
 
 **Selection.** Informational - selects nothing.
 

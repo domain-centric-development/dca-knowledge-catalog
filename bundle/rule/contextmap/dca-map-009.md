@@ -34,11 +34,11 @@ No class in the declaring context's domain layer (<context>.domain..) depends on
 
 ## Rust reading
 
-Unpublished (dca-rust); held without a test of the suite. **Held by** the compiler (workspace, graph-test).
+Unpublished (dca-rust); the suite implements it. **Held by** the compiler (workspace, graph-test).
 
-**Selection.** Every upstreams entry with translation = conformist.
+**Selection.** Every upstreams entry with translation = conformist towards an existing other context; the status is not consulted.
 
-**Check.** The context's domain crate does not depend on the target's api crate.
+**Check.** The declaring context's domain crate has no normal dependency on the target's api or events crate; the graph test refuses the Cargo.toml line, and without it the compiler refuses every path into the crate. DCA-STR-004 refuses the same dependency for every context, declared or not.
 
 ## Implementation
 

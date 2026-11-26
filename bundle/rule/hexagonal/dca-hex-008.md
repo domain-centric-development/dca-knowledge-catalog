@@ -36,7 +36,7 @@ Each resides in <module>.adapter.outgoing.. of some module root. Whether the cla
 
 Unpublished (dca-rust); the suite implements it. **Held by** a lint or a test (source-test).
 
-**Selection.** Structs and enums in every crate whose name ends with Repository.
+**Selection.** Structs and enums in every crate whose name ends with Repository. Layers are read from crates with a layer (one crate per layer); in the two-crate form - a context crate without a layer whose layers are top-level modules - this rule reads no layer.
 
 **Check.** Each sits in the outgoing module of an adapters crate.
 

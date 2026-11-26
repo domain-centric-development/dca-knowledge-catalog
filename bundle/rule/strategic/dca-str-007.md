@@ -38,7 +38,7 @@ Unpublished (dca-rust); the suite implements it. **Held by** a lint or a test (s
 
 **Selection.** Types that implement IntegrationEvent.
 
-**Check.** Each sits in the events module of an api crate.
+**Check.** Each sits in a context's events crate (layer = events) - its published contract, a crate beside its api crate as Java's {context}/events beside {context}/api; a module named events inside the api crate is not the place. Never in the shared kernel, which declares no events layer: an integration event is one context's contract, not shared domain; translator and publisher sit in the adapters. Java's ..events.. of a module root also matches the shared kernel; the Rust reading follows the decision that the kernel holds none.
 
 ## Implementation
 

@@ -29,6 +29,26 @@ path the defaults read too broadly, such as a third-party artifact that ships th
 base package (`ImportOption.Predefined.DO_NOT_INCLUDE_JARS` keeps it out, at the price of
 the sibling modules of a multi-module build).
 
+#### `static boolean isEntryPoint(JavaClass javaClass, JavaClasses classes)`
+
+Whether the class only starts the program — the shape an application generator writes before
+any production code exists. Such a class is a top-level class that extends nothing, implements
+nothing and declares no field and no nested type; its only declared method is `public static void main(String[])`, its constructors take no parameter (the implicit default one, or a
+private one), and it may carry annotations. Synthetic methods the compiler writes for a lambda
+inside `main` are part of `main`. Every other class is production code.
+
+#### `boolean holdsProductionCode()`
+
+Whether the imported classes hold production code: a class that is not a program entry point. A
+project whose only class starts the program holds none yet.
+
+#### `Optional<String> noProductionCodeNotice()`
+
+Set when `load` found no production code at all — nothing below the base package and
+nothing in the project's own output but, at most, classes that only start the program: a
+project that holds no production code yet. Every rule passes on it; the notice says why the
+suite is green.
+
 #### `static DcaArchitecture of(DcaLayout layout, JavaClasses classes)`
 
 Wraps already imported classes — for tests and custom importers.

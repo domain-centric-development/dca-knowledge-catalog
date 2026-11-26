@@ -36,7 +36,7 @@ Each extends DomainException, directly or through an intermediate base class. Wh
 
 Unpublished (dca-rust); the suite implements it. **Held by** a test, reformulated for Rust (source-test).
 
-**Selection.** Types in every domain crate that implement std::error::Error.
+**Selection.** Types in every domain crate that implement std::error::Error or carry a derive [workspace.metadata.dca] error-derives lists (written crate::Derive, the crate and the derive's name compared; thiserror::Error by default). Layers are read from crates with a layer (one crate per layer); in the two-crate form - a context crate without a layer whose layers are top-level modules - this rule reads no layer.
 
 **Check.** Each implements DomainFailure. Rust has no exceptions; a failure is a type returned in Err.
 

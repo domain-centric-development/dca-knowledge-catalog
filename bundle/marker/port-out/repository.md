@@ -81,6 +81,7 @@ Pattern
 - [Core Rule Categories](/guide/archunit-governance/core-rule-categories.md)
 - [Approach 1: DomainGateway Pattern](/guide/domain-services-with-data-dependencies/approach-1-domaingateway-pattern.md)
 - [Application Layer (Use Cases / Application Business Rules)](/guide/elements/application-layer-use-cases-application-business-rules.md)
+- [Ports and Use Cases](/guide/language-mappings/ports-and-use-cases.md)
 - [Deviations from the literature](/guide/readme/deviations-from-the-literature.md)
 - [Repository](/guide/repository-vs-store/repository.md)
 - [APPLICATION LAYER RULES](/guide/rules/application-layer-rules.md)

@@ -36,9 +36,9 @@ No class resides in a package whose name contains a segment entities, valueobjec
 
 Unpublished (dca-rust); the suite implements it. **Held by** a lint or a test (source-test).
 
-**Selection.** Every module in the workspace's context crates.
+**Selection.** Every module of every crate that carries a context or a layer.
 
-**Check.** No module is named entities, value_objects, helpers, util or utils.
+**Check.** No module is named entities, value_objects, valueobjects, helpers, util or utils. Module names only; type names are DCA-NAM-010's.
 
 ## Implementation
 

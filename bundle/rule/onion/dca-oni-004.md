@@ -10,7 +10,7 @@ enforced_by: "OnionRules#DCA-ONI-004"
 status: enforced
 maturity: experimental
 rule_set: onion
-implementations: [java, dotnet]
+implementations: [java, dotnet, rust]
 resource: dca-java/dca-archunit/src/main/java/dev/domaincentric/dca/archunit/rules/OnionRules.java
 tags: [onion, archunit]
 resource_dotnet: dca-dotnet/src/DomainCentric.ArchRules/Rules/OnionRules.cs
@@ -30,11 +30,11 @@ No dependency on one of the configured asynchronous types, on a type nested in o
 
 ## Rust reading
 
-Unpublished (dca-rust); planned, not yet implemented. **Held by** a lint or a test (source-test).
+Unpublished (dca-rust); the suite implements it. **Held by** a test, reformulated for Rust (workspace, source-test).
 
-**Selection.** Every domain crate.
+**Selection.** Every module of every domain crate. Exempt from the async part: the traits that carry the DomainGateway or the DomainService role, with their methods, and the impl blocks of types that implement DomainService. Layers are read from crates with a layer (one crate per layer); in the two-crate form - a context crate without a layer whose layers are top-level modules - this rule reads no layer.
 
-**Check.** No async fn, no .await and no type from a configured async runtime (std::future::Future implementors returned, tokio, async-std, futures by default). Planned: the suite does not implement it yet.
+**Check.** Outside the exempt items no function is async, returns or takes a type named Future, BoxFuture or ScopedBoxFuture (a parameter's type, impl Future included, or a bound of the function's generics), no field holds one (Pin<Box<dyn Future>>), and no expression awaits or builds an async block; nowhere in the domain crate does a path name a crate [workspace.metadata.dca] async-runtime-crates lists (tokio, async-std, futures and smol by default). This diverges from Java and .NET, whose domain is synchronous throughout: in Rust a domain gateway answers asynchronously, so the gateways and the domain services that await them are async, std's Future and nothing more; aggregates, entities, values, events, failures, factories and specifications stay synchronous. DCA-RS-004 holds the signatures alone. Paths are read from use declarations - those inside function bodies and blocks too, whose scope is approximated by the whole module - and from every other item, the arguments of vec!, matches!, assert!, assert_eq!, assert_ne!, debug_assert!, debug_assert_eq!, debug_assert_ne!, format!, write!, writeln!, print!, println!, eprint!, eprintln! and panic! parsed as expressions (and the pattern of matches!). Not seen: paths inside any other macro invocation, and arguments of those macros that do not parse as expressions.
 
 ## Implementation
 

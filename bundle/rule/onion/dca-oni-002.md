@@ -36,9 +36,9 @@ Every dependency targets a class in one of those same packages or in an allowed 
 
 Unpublished (dca-rust); the suite implements it. **Held by** a lint or a test (workspace, graph-test, deny).
 
-**Selection.** Every crate with layer = domain, the shared kernel's included.
+**Selection.** Every crate with layer = domain, the shared kernel's domain crate included.
 
-**Check.** Its normal dependencies are the building blocks, the shared kernel and the configured allowed crates only (by default none). Dev-dependencies are not counted. cargo-deny can refuse known framework crates workspace-wide; the graph test is the per-crate check.
+**Check.** Its normal dependencies are the building blocks, the domain crates of its own context and of the shared kernel, and the configured allowed crates only (by default none). Dev-dependencies are not counted. cargo-deny can refuse known framework crates workspace-wide; the graph test is the per-crate check.
 
 ## Implementation
 

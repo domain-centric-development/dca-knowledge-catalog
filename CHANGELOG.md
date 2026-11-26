@@ -6,6 +6,9 @@ every regeneration.
 
 ## [Unreleased]
 
+- Changed: pitfall *An architecture suite that imported nothing* — a project without production code yet is not the
+  pitfall: the loaders pass on it with a notice, and `DCA-STR-011` and the newly linked `DCA-STR-012` pass with them;
+  an empty import is a setup error only while the project has code the configuration misses.
 - Added (WP-189): decision *Who uses a domain service — and where a read model computes* — the use case calls a
   domain service and carries its outcome in the result, another domain service may use one, the composition root
   only constructs it; a model type, a read model and an adapter of either direction call none, and a read model

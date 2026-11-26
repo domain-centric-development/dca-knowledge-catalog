@@ -10,7 +10,7 @@ enforced_by: "ContextMapRules#DCA-MAP-013"
 status: informational
 maturity: released
 rule_set: contextmap
-implementations: [java, dotnet]
+implementations: [java, dotnet, rust]
 resource: dca-java/dca-archunit/src/main/java/dev/domaincentric/dca/archunit/rules/ContextMapRules.java
 tags: [contextmap, archunit]
 resource_dotnet: dca-dotnet/src/DomainCentric.ArchRules/Rules/ContextMapRules.cs
@@ -34,11 +34,11 @@ Informational - reports every declared edge in the rule's own outcome and never 
 
 ## Rust reading
 
-Unpublished (dca-rust); planned, not yet implemented. **Held by** a lint or a test (graph-test).
+Unpublished (dca-rust); the suite implements it. **Held by** a lint or a test (graph-test).
 
-**Selection.** Every upstreams, external-upstreams and partnerships entry.
+**Selection.** Every upstreams, external-upstreams and partnerships entry of every declaring crate.
 
-**Check.** Informational - lists every declared edge and never fails.
+**Check.** Informational - lists every declared edge with its channels or interaction and its translation, and the protocol, exchanges and rationale where declared, and never fails. The status is not printed.
 
 ## Implementation
 

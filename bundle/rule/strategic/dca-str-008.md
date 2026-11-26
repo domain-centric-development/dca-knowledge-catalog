@@ -38,7 +38,7 @@ Unpublished (dca-rust); the suite implements it. **Held by** a test, reformulate
 
 **Selection.** Types that implement IntegrationEvent.
 
-**Check.** No method takes &mut self and no field type is an interior-mutability type.
+**Check.** No method takes &mut self and no field type is an interior-mutability type. Its fields may be pub - a deliberate Rust reading: an integration event is the published record another context reads and builds, its fields are its contract, and a value held by another crate cannot be changed through a shared reference.
 
 ## Implementation
 

@@ -38,7 +38,7 @@ Unpublished (dca-rust); held without a test of the suite. **Held by** the compil
 
 **Selection.** Types that implement Value.
 
-**Check.** The building-block trait Value has PartialEq as supertrait, so the compiler refuses a value object without equality. Whether the equality compares every attribute is not decidable; a derive is the expected form.
+**Check.** The building-block trait Value has PartialEq as supertrait, so the compiler refuses a value object without equality. Whether the equality compares every attribute is not decidable; a derive is the expected form. Immutability is DCA-TAC-010's.
 
 ## Implementation
 

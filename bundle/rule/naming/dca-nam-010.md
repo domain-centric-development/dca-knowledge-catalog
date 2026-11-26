@@ -36,7 +36,7 @@ No simple name ends with Helper, Util, Utils, Impl or Implementation. Only these
 
 Unpublished (dca-rust); the suite implements it. **Held by** a lint or a test (source-test).
 
-**Selection.** Types in every domain crate.
+**Selection.** Structs, enums and traits in every domain crate, the shared kernel's included.
 
 **Check.** No name ends with Helper, Util, Utils, Impl or Implementation.
 

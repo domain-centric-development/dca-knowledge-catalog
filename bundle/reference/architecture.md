@@ -45,6 +45,26 @@ path the defaults read too broadly, such as a third-party artifact that ships th
 base package (`ImportOption.Predefined.DO_NOT_INCLUDE_JARS` keeps it out, at the price of
 the sibling modules of a multi-module build).
 
+#### `static boolean isEntryPoint(JavaClass javaClass, JavaClasses classes)`
+
+Whether the class only starts the program — the shape an application generator writes before
+any production code exists. Such a class is a top-level class that extends nothing, implements
+nothing and declares no field and no nested type; its only declared method is `public static void main(String[])`, its constructors take no parameter (the implicit default one, or a
+private one), and it may carry annotations. Synthetic methods the compiler writes for a lambda
+inside `main` are part of `main`. Every other class is production code.
+
+#### `boolean holdsProductionCode()`
+
+Whether the imported classes hold production code: a class that is not a program entry point. A
+project whose only class starts the program holds none yet.
+
+#### `Optional<String> noProductionCodeNotice()`
+
+Set when `load` found no production code at all — nothing below the base package and
+nothing in the project's own output but, at most, classes that only start the program: a
+project that holds no production code yet. Every rule passes on it; the notice says why the
+suite is green.
+
 #### `static DcaArchitecture of(DcaLayout layout, JavaClasses classes)`
 
 Wraps already imported classes — for tests and custom importers.
@@ -336,8 +356,11 @@ attribute serves like the library's.
 |---|---|
 | `sealed record Placement(DcaLayout.Layer Layer, string LayerNamespace, PlacementSource Source)` | Where a type sits: its layer, the namespace that placed it there — the namespace an assembly attribute names, the type's own namespace for an attribute on the type, the namespace the assembly's types share for an attribute on the assembly, `<root>.<segment>` for the path — and how. |
 | `enum PlacementSource` | How a `Placement` was found, in precedence order. |
+| `string? NoProductionCodeNotice` | Set when `Load(DcaLayout, Assembly[])` found no production code at all — the passed assemblies hold no type of the project, below the root namespace or elsewhere: a project that holds no production code yet. Every rule passes on it; the notice says why the suite is green. |
 | `static DcaArchitecture Load(DcaLayout layout, params Assembly[] assemblies)` | Imports every type of the given assemblies that resides in the layout's root namespace (or below). Pass the production assemblies of the application, e.g. `typeof(Program).Assembly` or one assembly per bounded context.  **Run architecture tests against Debug builds.** In a Release build the C# compiler emits async state machines as structs, and ArchUnitNET drops those compiler-generated value types — every dependency that occurs only inside an `async` method body becomes invisible to dependency rules. In a Debug build the state machine is a class whose dependencies ArchUnitNET attributes to the declaring type. This method therefore refuses JIT-optimized assemblies; use `Load(DcaLayout, bool, Assembly[])` with `allowOptimizedAssemblies: true` to accept the blind spot knowingly. |
 | `static DcaArchitecture Load(DcaLayout layout, bool allowOptimizedAssemblies, params Assembly[] assemblies)` | Like `Load(DcaLayout, Assembly[])`; with `allowOptimizedAssemblies` set, Release-built assemblies are accepted although dependencies inside `async` method bodies are then not analysed. |
+| `static bool IsEntryPoint(Type type)` | Whether the type only starts the program — the shape an application generator writes before any production code exists: the `Program` the compiler writes for top-level statements, or a class whose only method is a static `Main`. Such a type is a top-level class that derives from nothing but `object`, implements no interface, declares no field, property, event or nested type and no constructor with a parameter, and whose only method is a static `Main` or the compiler's entry method of top-level statements. Attributes are allowed, and what the compiler writes for the body of `Main` (closures, local functions, cached delegates, state machines) is part of `Main`. Every other type is production code. |
+| `bool HoldsProductionCode` | Whether the assemblies hold production code below the root namespace: a type of the project that is not a program entry point (`IsEntryPoint`). A project whose only type starts the program holds none yet. Without assemblies — an architecture built by the caller — every type below the root namespace counts. |
 | `static DcaArchitecture Of(DcaLayout layout, Architecture architecture, params Assembly[] assemblies)` | Wraps an already built ArchUnitNET architecture — for tests and custom loaders. |
 | `DcaLayout Layout` |  |
 | `Architecture Architecture` | The ArchUnitNET model of the imported types. |

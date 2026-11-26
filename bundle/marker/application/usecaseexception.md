@@ -28,8 +28,8 @@ case catches.
 **Thrown or returned - per bounded context.** A use case answers its expected refusals (not
 found, not owned, a precondition) in one of two styles, chosen per bounded context and uniform
 within it: it throws them as subtypes of this class, or it returns them as cases of a closed
-result, each marked `Refusal`. Both styles are equally valid. In a context that returns
-results, not-found and not-owned are cases of the result, not exceptions.
+result, each marked `Refusal`. Returning is preferred, throwing is allowed. In a context
+that returns results, not-found and not-owned are cases of the result, not exceptions.
 
 **What is not a use-case failure.** A broken rule of the model is a `DomainException` and stays in the domain layer;
 an argument guard stays the platform's own argument exception. A use-case failure is raised by

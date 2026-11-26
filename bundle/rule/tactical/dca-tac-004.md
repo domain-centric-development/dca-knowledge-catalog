@@ -38,7 +38,7 @@ Unpublished (dca-rust); the suite implements it. **Held by** a lint or a test (t
 
 **Selection.** Types that implement Entity, aggregate roots included.
 
-**Check.** The trait's associated type Id is bound to the Id marker, so the compiler holds the typed identity. The source test checks that a field of that type exists, so the id is state, not computed.
+**Check.** The trait's associated type Id is bound to the Id marker, so the compiler holds the typed identity. The source test checks that a field of exactly that type exists - the type the impl Entity binds to Id, compared resolved, references stripped; a collection of ids (Vec<PartId>) is no id - so the id is state, not computed. An enum entity holds it in every variant, directly or in the workspace struct the variant wraps. When the binding cannot be read, any field whose type names a type that implements Id counts.
 
 ## Implementation
 

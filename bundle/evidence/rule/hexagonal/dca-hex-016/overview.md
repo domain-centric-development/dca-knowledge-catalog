@@ -27,11 +27,11 @@ Informational diagnostic only: lists every call of name() or toString() on such 
 
 ## Rust reading
 
-Unpublished (dca-rust); planned, not yet implemented. **Held by** a test, reformulated for Rust (source-test).
+Unpublished (dca-rust); the suite implements it. **Held by** a test, reformulated for Rust (source-test).
 
-**Selection.** Format calls in every adapters crate.
+**Selection.** Function bodies in every adapters crate, and in them the enums declared in a domain or application crate: a parameter, a written-out local or a field of self of such a type, and a path to one of its variants. Layers are read from crates with a layer (one crate per layer); in the two-crate form - a context crate without a layer whose layers are top-level modules - this rule reads no layer.
 
-**Check.** Informational - lists every {:?} or to_string() applied to an enum declared in a domain or application crate, and never fails. A serializer that writes the variant name is not seen.
+**Check.** Informational - lists every .to_string() on such an enum and every argument formatted with ? ({:?}, {:#?}, {0:?}, {name:?}, captured or named) by format!, write!, writeln!, print!, println!, eprint!, eprintln!, panic! or format_args!, and never fails. A serializer that writes the variant name, and an enum reached through an unannotated local, are not seen.
 
 ## Implementation
 

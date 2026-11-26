@@ -172,6 +172,7 @@ A role names exactly one type and must not be blank - an empty role would select
 | `domainService` | `dev.domaincentric.dca.buildingblocks.ddd.tactical.DomainService` | the marker of a domain service |
 | `factory` | `dev.domaincentric.dca.buildingblocks.ddd.tactical.Factory` | the marker of a factory |
 | `specification` | `dev.domaincentric.dca.buildingblocks.ddd.tactical.Specification` | the marker of a specification — a predicate over a domain object, selected by `DCA-ADV-017` and `DCA-ADV-018` alongside the name suffix |
+| `domainGateway` | `dev.domaincentric.dca.buildingblocks.ddd.tactical.DomainGateway` | the marker of a domain gateway — a domain-owned interface that supplies a fact or a technology-bound computation, called by a domain service or the application; read by `DCA-TAC-027`, which keeps it out of aggregates, entities, values, factories and specifications |
 | `domainException` | `dev.domaincentric.dca.buildingblocks.ddd.tactical.DomainException` | the base type of a domain failure |
 | `useCaseException` | `dev.domaincentric.dca.buildingblocks.application.UseCaseException` | the base type of a use-case failure |
 | `portException` | `dev.domaincentric.dca.buildingblocks.application.PortException` | the base type of every failure a port's contract declares - read by `DCA-ERR-002`, which places every subtype in the application layer, and by the rules that tell a project's failures from other exceptions |

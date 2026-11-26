@@ -10,7 +10,7 @@ enforced_by: "HexagonalRules#DCA-HEX-018"
 status: enforced
 maturity: experimental
 rule_set: hexagonal
-implementations: [java, dotnet]
+implementations: [java, dotnet, rust]
 resource: dca-java/dca-archunit/src/main/java/dev/domaincentric/dca/archunit/rules/HexagonalRules.java
 tags: [hexagonal, archunit]
 resource_dotnet: dca-dotnet/src/DomainCentric.ArchRules/Rules/HexagonalRules.cs
@@ -36,11 +36,11 @@ Each resides in <module>.adapter.incoming.. of some module root. Where in the in
 
 ## Rust reading
 
-Unpublished (dca-rust); planned, not yet implemented. **Held by** a test, reformulated for Rust (source-test).
+Unpublished (dca-rust); the suite implements it. **Held by** a test, reformulated for Rust (source-test).
 
-**Selection.** Handler functions the configured router preset recognises, anywhere in the workspace.
+**Selection.** Handler functions the router presets named in [workspace.metadata.dca] routers register, anywhere in the workspace, read as DCA-HEX-014 reads them, for every verb. Without a preset nothing is selected. Layers are read from crates with a layer (one crate per layer); in the two-crate form - a context crate without a layer whose layers are top-level modules - this rule reads no layer.
 
-**Check.** Each sits in the incoming module of an adapters crate. Rust handlers are functions, not classes.
+**Check.** Each is declared in the incoming module of an adapters crate. Rust handlers are functions, not classes; a method registered as a handler is not seen.
 
 ## Implementation
 

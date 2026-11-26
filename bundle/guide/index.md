@@ -8,6 +8,7 @@
 - [e2e-testing/](e2e-testing/index.md) (12)
 - [elements/](elements/index.md) (5)
 - [factory/](factory/index.md) (20)
+- [finding-contexts/](finding-contexts/index.md) (5)
 - [integration-patterns/](integration-patterns/index.md) (12)
 - [jwt-implementation-guide/](jwt-implementation-guide/index.md) (19)
 - [language-mappings/](language-mappings/index.md) (11)
@@ -15,7 +16,7 @@
 - [quick-reference/](quick-reference/index.md) (5)
 - [readme/](readme/index.md) (6)
 - [references/](references/index.md) (16)
-- [repository-vs-store/](repository-vs-store/index.md) (6)
+- [repository-vs-store/](repository-vs-store/index.md) (7)
 - [rules/](rules/index.md) (13)
 - [spring-modulith/](spring-modulith/index.md) (11)
 - [strategic-design/](strategic-design/index.md) (2)
@@ -30,6 +31,7 @@
 - [E2E Testing for Domain-Centric Architecture](e2e-testing.md) — Practical guide for browser-based end-to-end testing using Playwright with data-test attributes and the Page Object P...
 - [Elements](elements.md) — Elements.
 - [Delivering a story: backlog, stages, gates](factory.md) — Domain-Centric Architecture says how an application is shaped. This document says how one piece of
+- [Finding the bounded contexts by event storming](finding-contexts.md) — This document says how a product is cut into bounded contexts, how a single wish is checked against
 - [Integration Patterns](integration-patterns.md) — Integration Patterns.
 - [JWT Implementation Guide](jwt-implementation-guide.md) — Reference guide for JWT-based authentication in a multiservice e-commerce platform. Covers token design, login state ...
 - [Language Mappings: Java/Spring ↔ C#/.NET](language-mappings.md) — Language Mappings: Java/Spring ↔ C#/.NET
@@ -40,6 +42,6 @@
 - [Repository vs. Store](repository-vs-store.md) — DCA distinguishes two kinds of persistence-shaped output ports. Both `extend OutputPort`, but their **business semant...
 - [Rules](rules.md) — Rules.
 - [Spring Modulith Implementation](spring-modulith.md) — Spring Modulith Implementation
-- [Strategic Architecture](strategic-design.md) — Strategic Architecture
+- [Strategic Architecture](strategic-design.md) — Where the boundaries between contexts go, and how to find them by event storming, is in
 - [Team Topologies Integration](team-topologies.md) — Team Topologies Integration
 - [Test Levels in Domain-Centric Architecture](testing-levels.md) — This document defines the three test levels a story's scenarios are tested at, which scenario goes to which

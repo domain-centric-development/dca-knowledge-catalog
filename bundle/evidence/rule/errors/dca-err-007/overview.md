@@ -27,11 +27,11 @@ Informational diagnostic only: lists every field that involves - through its raw
 
 ## Rust reading
 
-Unpublished (dca-rust); planned, not yet implemented. **Held by** a lint or a test (source-test).
+Unpublished (dca-rust); the suite implements it. **Held by** a lint or a test (source-test).
 
 **Selection.** Types that implement DomainFailure or a port failure, their fields and variant fields.
 
-**Check.** Informational - lists every field of type String, an aggregate or an entity, and never fails.
+**Check.** Informational - lists every field that involves - through its own type or a generic argument, references, slices, arrays, tuples and std's containers and smart pointers (Option, Vec, VecDeque, LinkedList, HashMap, BTreeMap, HashSet, BTreeSet, Box, Rc, Arc, Cow) looked through - a plain string (String, str), a type that implements AggregateRoot or Entity, or any other type that is neither an Id or Value, a number, bool or char, an enum, a time type [workspace.metadata.dca] timestamp-types lists, nor the cause it wraps (a type with a failure role, an error type, a type named Error such as std::io::Error, a trait object or impl bounded by Error such as Box<dyn std::error::Error + Send + Sync>, the building blocks' PortError), nor a Duration - and never fails. A Vec<u8> passes as Java's list of numbers does; a bare Uuid and any other trait object are listed.
 
 ## Implementation
 

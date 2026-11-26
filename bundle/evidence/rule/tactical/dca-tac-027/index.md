@@ -1,0 +1,12 @@
+# dca-tac-027
+
+- [Aggregates, entities, values, factories and specifications receive a domain gateway only as a parameter — C# expression](c-expression.md) — Full node and context. This is an evidence excerpt; retain the parent selection and caveats.
+- [Aggregates, entities, values, factories and specifications receive a domain gateway only as a parameter — C# helper IntraClassCalls](c-helper-intraclasscalls.md) — Full node and context. This is an evidence excerpt; retain the parent selection and caveats.
+- [Aggregates, entities, values, factories and specifications receive a domain gateway only as a parameter — `classesMatching`](classesmatching.md) — Full node and context. This is an evidence excerpt; retain the parent selection and caveats.
+- [Aggregates, entities, values, factories and specifications receive a domain gateway only as a parameter — `fail`](fail.md) — Full node and context. This is an evidence excerpt; retain the parent selection and caveats.
+- [Aggregates, entities, values, factories and specifications receive a domain gateway only as a parameter — `fieldDescription`](fielddescription.md) — Full node and context. This is an evidence excerpt; retain the parent selection and caveats.
+- [Aggregates, entities, values, factories and specifications receive a domain gateway only as a parameter — Overview](overview.md) — Full node and context. This is an evidence excerpt; retain the parent selection and caveats.
+- [Aggregates, entities, values, factories and specifications receive a domain gateway only as a parameter — `TypeInspection.collect`](typeinspection-collect.md) — Full node and context. This is an evidence excerpt; retain the parent selection and caveats.
+- [Aggregates, entities, values, factories and specifications receive a domain gateway only as a parameter — `TypeInspection.involvedTypes`](typeinspection-involvedtypes.md) — Full node and context. This is an evidence excerpt; retain the parent selection and caveats.
+- [Aggregates, entities, values, factories and specifications receive a domain gateway only as a parameter — `TypeInspection.typeArgumentBindings`](typeinspection-typeargumentbindings.md) — Full node and context. This is an evidence excerpt; retain the parent selection and caveats.
+- [Aggregates, entities, values, factories and specifications receive a domain gateway only as a parameter — `TypeInspection.variableKey`](typeinspection-variablekey.md) — Full node and context. This is an evidence excerpt; retain the parent selection and caveats.

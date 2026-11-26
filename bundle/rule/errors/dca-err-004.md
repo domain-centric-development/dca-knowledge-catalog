@@ -34,11 +34,11 @@ The type carries none of the configured injectable, persistence-entity, transact
 
 ## Rust reading
 
-Unpublished (dca-rust); held without a test of the suite. **Held by** the compiler (workspace, graph-test).
+Unpublished (dca-rust); the suite implements it. **Held by** a lint or a test (workspace, source-test).
 
-**Selection.** Types that implement DomainFailure or a port failure.
+**Selection.** Types that implement DomainFailure, UseCaseFailure or OutputPortFailure, and error types (std::error::Error or a configured error derive) in domain and application crates; the building blocks excluded. Layers are read from crates with a layer (one crate per layer); in the two-crate form - a context crate without a layer whose layers are top-level modules - this rule reads no layer.
 
-**Check.** None implements a web framework's response trait (for example axum's IntoResponse): the domain and application crates do not depend on the framework, and the orphan rule refuses the impl in the adapters crate, where both trait and type are foreign. The adapter translates through its own type.
+**Check.** None carries a derive or an attribute of a crate [workspace.metadata.dca] framework-crates lists, and none implements a trait of one (for example axum's IntoResponse). The orphan rule refuses such an impl in the adapters crate, where both trait and type are foreign, so the source test holds the domain and application crates that depend on the framework. The adapter translates through its own type.
 
 ## Implementation
 

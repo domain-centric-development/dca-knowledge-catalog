@@ -16,6 +16,9 @@ A **DomainGateway** is a narrow, read-only interface in the Domain Layer, phrase
 - It is **not an OutputPort** — OutputPorts belong to the Application Layer (Hexagonal Architecture)
 - It is **not a Repository** — Repositories manage Aggregate Roots with their full lifecycle (CRUD)
 - A DomainGateway is **read-only** and returns only the data the Domain Service needs for its calculation
+- A DomainGateway is called by a **Domain Service, the Use Case, or a model method that receives it as a
+  parameter**. An Aggregate, Entity, Value Object, Factory or Specification that needs it takes it in the signature
+  of that method; it never holds one in a field and never looks one up from a registry
 
 ### Marker Interface
 
@@ -29,7 +32,8 @@ package dev.domaincentric.dca.buildingblocks.ddd.tactical;
  * Marker interface for Domain Gateways.
  *
  * <p>A Domain Gateway is a narrow, read-only interface defined in the domain layer
- * that allows Domain Services to retrieve data needed for domain logic.
+ * that Domain Services and use cases call to retrieve data needed for domain logic.
+ * A model method may receive it as a parameter; the model never holds or looks it up.
  * Unlike Repositories (which manage aggregate lifecycle via OutputPort),
  * Domain Gateways are tactical DDD patterns focused purely on data lookup.
  *
@@ -244,7 +248,7 @@ public class CalculateBundleDiscountUseCase implements CalculateBundleDiscountIn
 | **Responsibility**  | Aggregate lifecycle (CRUD)              | Read-only data query                     |
 | **Scope**           | Whole Aggregate Root                    | Narrow slice of data                     |
 | **Mutations**       | `save()`, `deleteById()`               | None                                     |
-| **Used by**         | Use Cases (Application Layer)           | Domain Services (Domain Layer)           |
+| **Used by**         | Use Cases (Application Layer)           | Domain Services, Use Cases, model methods it is passed to |
 | **Implemented by**  | Outgoing Adapter                        | Outgoing Adapter                         |
 
 ### Pros and Cons
@@ -270,3 +274,5 @@ public class CalculateBundleDiscountUseCase implements CalculateBundleDiscountIn
 - [AggregateRoot<T, ID>](/marker/tactical/aggregateroot.md)
 - [DomainGateway](/marker/tactical/domaingateway.md)
 - [DomainService](/marker/tactical/domainservice.md)
+- [Factory](/marker/tactical/factory.md)
+- [Specification<T>](/marker/tactical/specification.md)

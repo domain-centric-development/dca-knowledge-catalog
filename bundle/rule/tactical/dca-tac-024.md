@@ -40,7 +40,7 @@ Unpublished (dca-rust); the suite implements it. **Held by** a test, reformulate
 
 **Selection.** Types that implement Value and their pub associated functions returning Self.
 
-**Check.** No function named new takes the same parameter types, in the same order, as another such function. Two named origins (from_input, from_stored) pass.
+**Check.** No function named new takes the same parameter types, in the same order, as another such function. Types are compared resolved, references and lifetimes stripped: &'a str and &str, String and std::string::String are the same; a type of the workspace compares by the type a path resolves to. Two named origins (from_input, from_stored) pass.
 
 ## Implementation
 

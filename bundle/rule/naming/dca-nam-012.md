@@ -38,7 +38,7 @@ Informational diagnostic only: lists a type when its simple name, with the use-c
 
 Unpublished (dca-rust); the suite implements it. **Held by** a lint or a test (source-test).
 
-**Selection.** Input-port traits and use-case types in application crates.
+**Selection.** Input-port traits and use-case types in application crates, and structs and enums in application crates whose name ends with UseCase, with or without the input-port role.
 
 **Check.** Informational - lists names that contain a trigger word (On, After, When, Upon, Before followed by a capital) and never fails.
 

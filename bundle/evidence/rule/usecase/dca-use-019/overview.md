@@ -29,7 +29,7 @@ No code unit of the class calls a write on the repository or store role - a meth
 
 Unpublished (dca-rust); the suite implements it. **Held by** a lint or a test (source-test).
 
-**Selection.** Types that implement an input port whose input is a query.
+**Selection.** Types that implement an input port whose input is a query. A port is a field of self, or what an accessor of the transaction unit hands out: unit.things() inside the closure passed to in_transaction or in_transaction_closed, the unit trait found among the bounds of the use case's generics and read through its associated types, generic ones (type Things<'a>) included. The closure returns its future boxed (async move { .. }.scope_boxed()); a call is seen through .await. A local bound by a straight-line let to a port (let things = unit.things();, let repo = &self.things;) counts as that port in its block and the blocks inside, until a later let of the same name shadows it; bindings of if let, while let, match arms, closure parameters and for loops are not followed, and inside their scope they suspend an alias of the same name.
 
 **Check.** No function calls a write (save, delete, remove, add, insert, update, ...) on a repository or store, nor an event publisher.
 

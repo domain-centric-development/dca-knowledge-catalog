@@ -36,7 +36,7 @@ Each resides in a package whose path contains the configured api segment (..api.
 
 Unpublished (dca-rust); the suite implements it. **Held by** a lint or a test (source-test).
 
-**Selection.** Types that implement the OpenHostService marker.
+**Selection.** Types that implement the OpenHostService marker and traits that carry it.
 
 **Check.** Each sits in an api crate or in the incoming module of an adapters crate.
 

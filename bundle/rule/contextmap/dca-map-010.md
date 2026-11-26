@@ -10,7 +10,7 @@ enforced_by: "ContextMapRules#DCA-MAP-010"
 status: enforced
 maturity: released
 rule_set: contextmap
-implementations: [java, dotnet]
+implementations: [java, dotnet, rust]
 resource: dca-java/dca-archunit/src/main/java/dev/domaincentric/dca/archunit/rules/ContextMapRules.java
 tags: [contextmap, archunit]
 resource_dotnet: dca-dotnet/src/DomainCentric.ArchRules/Rules/ContextMapRules.cs
@@ -34,11 +34,11 @@ With ANTI_CORRUPTION_LAYER, no class below the declaring context's package outsi
 
 ## Rust reading
 
-Unpublished (dca-rust); planned, not yet implemented. **Held by** a test, reformulated for Rust (workspace, graph-test, source-test).
+Unpublished (dca-rust); the suite implements it. **Held by** a test, reformulated for Rust (workspace, graph-test, source-test).
 
-**Selection.** Every external-upstreams entry that names contract crates.
+**Selection.** Every external-upstreams entry that names contract-crates (package names; a crate outside the workspace counts by its name), reading translation and interaction; the status is not consulted. An entry without contract crates only documents the relationship.
 
-**Check.** With acl, only the adapters crate depends on a contract crate and only the matching module (outgoing for outbound, incoming for inbound) names it; with conformist, the domain crate does not depend on one.
+**Check.** With acl, no crate of the context but the adapters crate has a normal dependency on a contract crate, and within it only the matching module - outgoing for outbound, incoming for inbound - names a path into one, by its package name or by the name a renamed dependency gives it (feed = { package = "vendor-feed" }). With conformist, the domain crate has no normal dependency on one. That the adapter translates is not established. Paths are read from use declarations - those inside function bodies and blocks too, whose scope is approximated by the whole module - and from every other item, the arguments of vec!, matches!, assert!, assert_eq!, assert_ne!, debug_assert!, debug_assert_eq!, debug_assert_ne!, format!, write!, writeln!, print!, println!, eprint!, eprintln! and panic! parsed as expressions (and the pattern of matches!). Not seen: paths inside any other macro invocation, and arguments of those macros that do not parse as expressions.
 
 ## Implementation
 

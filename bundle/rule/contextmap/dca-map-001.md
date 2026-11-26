@@ -10,7 +10,7 @@ enforced_by: "ContextMapRules#DCA-MAP-001"
 status: enforced
 maturity: released
 rule_set: contextmap
-implementations: [java, dotnet]
+implementations: [java, dotnet, rust]
 resource: dca-java/dca-archunit/src/main/java/dev/domaincentric/dca/archunit/rules/ContextMapRules.java
 tags: [contextmap, archunit]
 resource_dotnet: dca-dotnet/src/DomainCentric.ArchRules/Rules/ContextMapRules.cs
@@ -34,11 +34,11 @@ The package declares no @Upstream, @ExternalUpstream or @Partnership. A declarat
 
 ## Rust reading
 
-Unpublished (dca-rust); planned, not yet implemented. **Held by** a test, reformulated for Rust (graph-test).
+Unpublished (dca-rust); the suite implements it. **Held by** a test, reformulated for Rust (graph-test).
 
-**Selection.** Every crate's [package.metadata.dca].
+**Selection.** Every crate's [package.metadata.dca], read for its upstreams, external-upstreams and partnerships arrays of tables. The declarations: [[package.metadata.dca.upstreams]] with context, via (a list of api and events), translation (acl or conformist) and status (implemented, the default, or planned); [[package.metadata.dca.external-upstreams]] with name, interaction (outbound or inbound), translation, contract-crates (a list of package names) and status; [[package.metadata.dca.partnerships]] with context.
 
-**Check.** upstreams, external-upstreams and partnerships appear only in the metadata of the crate that declares the context (by default its domain crate).
+**Check.** Only the crate that declares a context carries them: the context's domain crate, or, for a context without a domain crate, its crate that names no layer. A declaration on an application, adapters, api or infrastructure crate, or on a crate without a context, is reported; whether a declaration is well-formed is left to the other rules.
 
 ## Implementation
 

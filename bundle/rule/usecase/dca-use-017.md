@@ -38,7 +38,7 @@ Unpublished (dca-rust); the suite implements it. **Held by** a test, reformulate
 
 **Selection.** Types that implement an input port.
 
-**Check.** No pub inherent method other than an associated function that returns Self (the constructor bootstrap calls). The operation lives in the input-port impl.
+**Check.** No pub method other than the methods of the input-port traits it implements and an inherent associated function that returns Self (the constructor bootstrap calls). A method of another workspace trait - written in the impl or inherited as the trait's default - is reported, as Java reports an unrelated interface's method; impls of std, core, external and building-block traits are not read. The operation lives in the input-port impl.
 
 ## Implementation
 

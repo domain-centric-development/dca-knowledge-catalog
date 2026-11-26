@@ -10,7 +10,7 @@ enforced_by: "ContextMapRules#DCA-MAP-004"
 status: enforced
 maturity: released
 rule_set: contextmap
-implementations: [java, dotnet]
+implementations: [java, dotnet, rust]
 resource: dca-java/dca-archunit/src/main/java/dev/domaincentric/dca/archunit/rules/ContextMapRules.java
 tags: [contextmap, archunit]
 resource_dotnet: dca-dotnet/src/DomainCentric.ArchRules/Rules/ContextMapRules.cs
@@ -34,11 +34,11 @@ context() names an existing bounded context - a package carrying @BoundedContext
 
 ## Rust reading
 
-Unpublished (dca-rust); planned, not yet implemented. **Held by** a test, reformulated for Rust (graph-test).
+Unpublished (dca-rust); the suite implements it. **Held by** a test, reformulated for Rust (graph-test).
 
-**Selection.** Every upstreams entry.
+**Selection.** Every upstreams entry of every declaring crate, reading context, translation and status. Planned entries are included.
 
-**Check.** context names an existing context and not the declaring one.
+**Check.** context names a context some crate declares and not the declaring one; translation is acl or conformist and status implemented or planned. Whether any code depends on the target is not established here.
 
 ## Implementation
 

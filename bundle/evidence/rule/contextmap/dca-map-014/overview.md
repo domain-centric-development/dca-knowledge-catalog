@@ -27,11 +27,11 @@ For every entry, at least one class anywhere below the declaring context's packa
 
 ## Rust reading
 
-Unpublished (dca-rust); planned, not yet implemented. **Held by** a lint or a test (clippy, graph-test).
+Unpublished (dca-rust); the suite implements it. **Held by** a lint or a test (clippy, graph-test, source-test).
 
-**Selection.** Every Cargo dependency of a context's crate on another context's crate.
+**Selection.** Every normal Cargo dependency of a context's crate on a crate of another context. A dependency on the api or events crate of a context the declaring crate names in a planned upstreams entry is skipped.
 
-**Check.** Some source file of the crate names the dependency. The rustc lint unused_crate_dependencies holds the same per crate.
+**Check.** Some module of the crate names a path into the dependency. The rustc lint unused_crate_dependencies holds the same per crate for every dependency. Paths are read from use declarations - those inside function bodies and blocks too, whose scope is approximated by the whole module - and from every other item, the arguments of vec!, matches!, assert!, assert_eq!, assert_ne!, debug_assert!, debug_assert_eq!, debug_assert_ne!, format!, write!, writeln!, print!, println!, eprint!, eprintln! and panic! parsed as expressions (and the pattern of matches!). Not seen: paths inside any other macro invocation, and arguments of those macros that do not parse as expressions.
 
 ## Implementation
 

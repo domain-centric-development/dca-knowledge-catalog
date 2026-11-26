@@ -10,7 +10,7 @@ enforced_by: "LayeredRules#DCA-LAY-008"
 status: enforced
 maturity: experimental
 rule_set: layered
-implementations: [java, dotnet]
+implementations: [java, dotnet, rust]
 resource: dca-java/dca-archunit/src/main/java/dev/domaincentric/dca/archunit/rules/LayeredRules.java
 tags: [layered, archunit]
 resource_dotnet: dca-dotnet/src/DomainCentric.ArchRules/Rules/LayeredRules.cs
@@ -30,11 +30,11 @@ No dependency on a type whose fully qualified name starts with one of the config
 
 ## Rust reading
 
-Unpublished (dca-rust); planned, not yet implemented. **Held by** a lint or a test (source-test).
+Unpublished (dca-rust); the suite implements it. **Held by** a lint or a test (graph-test).
 
-**Selection.** Every application crate.
+**Selection.** Every application crate and its normal Cargo dependencies.
 
-**Check.** No dependency on a configured persistence or transaction crate (sqlx, diesel, sea-orm, rusqlite, tokio-postgres, mongodb by default). Planned: the suite does not implement it yet.
+**Check.** None is a crate [workspace.metadata.dca] persistence-crates lists (package names; sqlx, diesel, sea-orm, rusqlite, tokio-postgres and mongodb by default). Without the dependency the compiler refuses every use of the crate.
 
 ## Implementation
 

@@ -38,7 +38,7 @@ Unpublished (dca-rust); the suite implements it. **Held by** a test, reformulate
 
 **Selection.** Types that implement AggregateRoot.
 
-**Check.** No field is pub. Rust has no constructor; the struct literal is the constructor, and private fields keep it inside the aggregate's module. The root's associated functions (create, place, ...) are its factories and check invariants.
+**Check.** No field is pub, and no unnamed way builds it: no impl of Default, From<..> or TryFrom<..> (a trait of the workspace with that name excepted), no #[derive(Default)], and a pub enum has no open variant - a unit variant and one with named fields are constructors wherever the enum is visible, a tuple variant is one unless every field it wraps is a workspace struct whose fields are all private (a state only its own module builds), so a state machine of sealed states passes. Rust has no constructor; the struct literal is the constructor, and private fields keep it inside the aggregate's module. The root's associated functions (create, place, ...) are its named factories and check invariants.
 
 ## Implementation
 

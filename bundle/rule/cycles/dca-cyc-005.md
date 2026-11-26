@@ -36,9 +36,9 @@ The slices form no dependency cycle: two features or two use cases that depend o
 
 Unpublished (dca-rust); the suite implements it. **Held by** a lint or a test (source-test).
 
-**Selection.** One slice per use-case or feature module of every application crate, the shared module excluded.
+**Selection.** One slice per operation root of every application crate: the deepest module holding an operation - a struct or enum of the crate with the input-port role or a name ending in UseCase; a module below it joins it. A module that leads to operations without holding one is the feature slice of the first module below the containers. Modules [workspace.metadata.dca] operation-containers lists (a list, empty by default; Java's withOperationContainers) only group operations: they are skipped at the front and left out of the slice's name. The shared module, the crate root and modules outside every operation root belong to no slice.
 
-**Check.** The slices form no dependency cycle through use paths. Modules within one crate may depend on each other in both directions; the compiler allows it.
+**Check.** The slices form no dependency cycle through the paths their modules name: two features, or two use cases of one feature, that name each other, directly or through further slices, are reported. Modules within one crate may depend on each other in both directions; the compiler allows it. An edge between a feature slice and an operation slice nested in it does not count: a Rust module re-exports what its submodules declare (pub use place::PlaceUseCase;) and they use what it declares (use super::Shared;) - Java's feature package holds no such re-export. Paths are read from use declarations - those inside function bodies and blocks too, whose scope is approximated by the whole module - and from every other item, the arguments of vec!, matches!, assert!, assert_eq!, assert_ne!, debug_assert!, debug_assert_eq!, debug_assert_ne!, format!, write!, writeln!, print!, println!, eprint!, eprintln! and panic! parsed as expressions (and the pattern of matches!). Not seen: paths inside any other macro invocation, and arguments of those macros that do not parse as expressions.
 
 ## Implementation
 

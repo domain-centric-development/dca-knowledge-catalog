@@ -8,8 +8,8 @@ tags: [guide, section]
 ---
 
 Every failure carries its own type, and only the adapter turns it into an answer. An expected refusal a caller
-answers is thrown or returned as a case of the use case's result — one way per bounded context; every other failure
-is an exception.
+answers is returned as a case of the use case's result, preferably, or thrown — one way per bounded context; every
+other failure is an exception.
 
 ### The kinds of failure
 
@@ -155,7 +155,7 @@ case refuses the input, a business rule of the model refused the change, a forei
 answer. Everything else — a defect, the system's own database or broker that does not answer, a malformed call, a
 stop — nobody can handle where it happens, and it travels as an exception to the place that can.
 
-DCA carries an expected refusal one of two ways. Both are complete, and neither is the default:
+DCA carries an expected refusal one of two ways. Both are complete; **returned is preferred**, thrown is allowed:
 
 - **Thrown.** The refusal is an exception: the model's domain exception, passed through, or a use-case exception
   the use case raises. The input port's signature names the success only. The context's exception handler maps
@@ -165,6 +165,11 @@ DCA carries an expected refusal one of two ways. Both are complete, and neither 
   end, a switch over the result names every case, and a new refusal is a compile error at every call site that
   must answer it. Every caller reads the result, also one with nobody to answer, and the use case catches each
   refusal of the model it can raise.
+
+**Returned is the preferred style.** The signature names every way the operation ends, the compiler holds every
+caller to it, and an exception stays what nothing at its place could foresee. A context throws its refusals where
+that weighs more - an existing code base whose contexts throw already, a team that answers every refusal in one
+handler - and the project records that choice like any other.
 
 **The choice is made per bounded context, and the project records it.** Every use case of a context carries its
 refusals the same way. No context mixes a returned refusal with a thrown one, so its call sites have one style and a
@@ -362,7 +367,9 @@ surface that shows it.
 
 Two things the adapter must not do: expose a stack trace or an internal detail to the outside, and catch
 `Exception` or `RuntimeException` around a use case call. A blanket catch answers a defect of this
-application the same way as a refusal the customer caused.
+application the same way as a refusal the customer caused. A blanket catch that only cleans up and rethrows the
+caught failure unchanged answers nothing, so it is allowed — `catch (Exception e) { undo(); throw e; }`; wrapping
+it, returning or throwing another one is not (`DCA-ERR-010`, experimental).
 
 ### What a result does not do for you
 

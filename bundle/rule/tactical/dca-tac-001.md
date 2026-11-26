@@ -36,7 +36,7 @@ The class is assignable to the aggregate-root role - through the marker or an in
 
 Unpublished (dca-rust); the suite implements it. **Held by** a lint or a test (source-test).
 
-**Selection.** Structs in every domain crate whose name ends with AggregateRoot.
+**Selection.** Structs and enums in every domain crate, the shared kernel's included, whose name ends with AggregateRoot.
 
 **Check.** The type implements AggregateRoot. Rust names rarely carry the suffix; selection by name stays as in Java.
 

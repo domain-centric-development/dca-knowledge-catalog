@@ -36,7 +36,7 @@ No selected class depends on a class in a package carrying @BoundedContext or be
 
 Unpublished (dca-rust); the suite implements it. **Held by** the compiler (workspace, graph-test).
 
-**Selection.** The crate with layer = shared-kernel.
+**Selection.** Every crate with shared-kernel = true, whatever its layer.
 
 **Check.** Its Cargo dependencies name no crate that carries a context.
 

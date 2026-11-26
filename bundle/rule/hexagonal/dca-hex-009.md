@@ -36,7 +36,7 @@ The interface is assignable to OutputPort, directly or through Repository, Store
 
 Unpublished (dca-rust); the suite implements it. **Held by** a lint or a test (source-test).
 
-**Selection.** Traits in the shared module of every application crate.
+**Selection.** Traits in the shared module of every application crate. Layers are read from crates with a layer (one crate per layer); in the two-crate form - a context crate without a layer whose layers are top-level modules - this rule reads no layer.
 
 **Check.** Each carries the output-port role, through OutputPort or one of its sub-traits (Repository, Store, the event publishers).
 

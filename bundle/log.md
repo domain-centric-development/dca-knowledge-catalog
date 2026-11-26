@@ -5,12 +5,12 @@
 Generated bundle: the DCA implementation guide (full text, as Guide containers + Section nodes), anchored to the reference implementation's marker interfaces and ArchUnit rules.
 
 ### Generated zone (rebuilt from sources)
-- Guides: 21
-- Sections: 214
+- Guides: 22
+- Sections: 220
 - Markers: 36
-- Rules: 155
+- Rules: 158
 - Process: 1
-- Reference: 325
+- Reference: 353
 
 ### Extensible zone (authored, preserved across regeneration)
 - Recipe: 29

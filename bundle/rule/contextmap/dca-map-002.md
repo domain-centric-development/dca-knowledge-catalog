@@ -10,7 +10,7 @@ enforced_by: "ContextMapRules#DCA-MAP-002"
 status: enforced
 maturity: released
 rule_set: contextmap
-implementations: [java, dotnet]
+implementations: [java, dotnet, rust]
 resource: dca-java/dca-archunit/src/main/java/dev/domaincentric/dca/archunit/rules/ContextMapRules.java
 tags: [contextmap, archunit]
 resource_dotnet: dca-dotnet/src/DomainCentric.ArchRules/Rules/ContextMapRules.cs
@@ -34,11 +34,11 @@ name() is not blank and is not the name of an internal bounded context (a contex
 
 ## Rust reading
 
-Unpublished (dca-rust); planned, not yet implemented. **Held by** a test, reformulated for Rust (graph-test).
+Unpublished (dca-rust); the suite implements it. **Held by** a test, reformulated for Rust (graph-test).
 
-**Selection.** Every external-upstreams entry.
+**Selection.** Every external-upstreams entry of every declaring crate, reading name, interaction, translation and status.
 
-**Check.** name is not blank and not the name of a context, and (name, interaction) occurs at most once per context.
+**Check.** name is not blank and not the name of a context of the workspace; interaction is outbound or inbound, translation acl or conformist, status implemented or planned; and the pair (name, interaction) occurs at most once per context. The same external system declared by two contexts is not reported; contract-crates is not checked here.
 
 ## Implementation
 

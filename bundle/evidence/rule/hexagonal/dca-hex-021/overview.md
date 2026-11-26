@@ -27,11 +27,11 @@ No code unit calls a method of a type carrying the aggregate-root role that chan
 
 ## Rust reading
 
-Unpublished (dca-rust); planned, not yet implemented. **Held by** a lint or a test (source-test).
+Unpublished (dca-rust); the suite implements it. **Held by** a lint or a test (source-test).
 
-**Selection.** Function bodies in the outgoing module of every adapters crate. Nothing is selected when no type implements AggregateRoot.
+**Selection.** Function bodies in the outgoing module of every adapters crate. Nothing is selected when no type implements AggregateRoot. Layers are read from crates with a layer (one crate per layer); in the two-crate form - a context crate without a layer whose layers are top-level modules - this rule reads no layer.
 
-**Check.** No body calls, on a parameter, a local binding or a field of self whose type implements AggregateRoot, a method that takes &mut self - in Rust the receiver says which methods change the aggregate. A method of a building-block trait (clearing the recorded events after publishing) passes. A change written to storage directly, past the aggregate, is not seen. Planned: the suite does not implement it yet.
+**Check.** No body calls, on a parameter, a local binding whose type is written out or a field of self whose type names a type that implements AggregateRoot - or on a local bound without a written type to Type::function(..) of that type returning Self or the type (after ? or .await, a Result or Option of it), or to one of these by a straight-line let, until a later let shadows the name - a method of that type that takes &mut self - in Rust the receiver says which methods change the aggregate. A method of a building-block trait (clearing the recorded events after publishing) passes. A change written to storage directly, past the aggregate, and a call on an unannotated local initialised otherwise (a method's return value) are not seen.
 
 ## Implementation
 

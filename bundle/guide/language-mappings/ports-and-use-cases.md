@@ -11,6 +11,15 @@ Java package `hexagonal.port.in` / `.out`, .NET namespace `Hexagonal.Ports.In` /
 async only** — there is no synchronous twin — while the domain layer stays synchronous (a `DCA-NET` rule
 enforces both).
 
+In Rust every port that does I/O — a repository, a store, an event publisher — answers with a future
+(`async fn`, `impl Future` or the building blocks' `BoxFuture`, std only); an in-process provider such as a
+clock may stay synchronous. A synchronous program drives a use case with a small executor in its composition
+root, never inside the application (`DCA-RS-008`, experimental).
+A Rust port takes `&mut self`, so a use case holds none it would call that way: it holds the transaction boundary
+and what answers through `&self` (a clock, an id source, a gateway), and takes its repositories, stores and event
+publisher from the transaction's unit on every call, reads included. The use case itself answers through `&self`
+only (`DCA-USE-021`).
+
 | Concept | Java | C# |
 |---|---|---|
 | Input port marker | `InputPort` | `IInputPort` |

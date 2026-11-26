@@ -27,11 +27,11 @@ The types assignable to the configured input-port role whose input is a command 
 
 ## Rust reading
 
-Unpublished (dca-rust); planned, not yet implemented. **Held by** a lint or a test (source-test).
+Unpublished (dca-rust); the suite implements it. **Held by** a lint or a test (source-test).
 
-**Selection.** Items in the incoming module of an adapters crate whose application groups use cases by feature.
+**Selection.** Items in the incoming module of every adapters crate, and the input-port traits they name that take a command (the input of a UseCase<..> bound or a method parameter is a type whose name ends with Command) and are declared in a feature: two module levels deep in an application crate, application::<feature>::<use_case>, the shared module excluded. Layers are read from crates with a layer (one crate per layer); in the two-crate form - a context crate without a layer whose layers are top-level modules - this rule reads no layer.
 
-**Check.** The input ports taking a command that an item names belong to at most one feature.
+**Check.** The ports one item names belong to at most one feature. An application crate without feature modules selects nothing.
 
 ## Implementation
 

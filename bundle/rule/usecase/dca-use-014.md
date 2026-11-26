@@ -36,7 +36,7 @@ After removing configured operationContainers segments, all of them sit at one d
 
 Unpublished (dca-rust); the suite implements it. **Held by** a lint or a test (source-test).
 
-**Selection.** Types that implement an input port in every application crate, the shared module excluded.
+**Selection.** Types that implement an input port in every application crate, the shared module excluded. Layers are read from crates with a layer (one crate per layer); in the two-crate form - a context crate without a layer whose layers are top-level modules - this rule reads no layer.
 
 **Check.** All sit at one module depth: application::<use_case> or application::<feature>::<use_case>.
 

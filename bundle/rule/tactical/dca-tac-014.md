@@ -38,7 +38,7 @@ Unpublished (dca-rust); the suite implements it. **Held by** a lint or a test (s
 
 **Selection.** Traits that carry the repository role, the building block excluded.
 
-**Check.** Each sits in an application crate, the shared kernel's included.
+**Check.** Each sits in an application crate, the shared kernel's application crate included.
 
 ## Implementation
 

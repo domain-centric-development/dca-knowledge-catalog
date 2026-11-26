@@ -10,7 +10,7 @@ enforced_by: "ContextMapRules#DCA-MAP-005"
 status: enforced
 maturity: released
 rule_set: contextmap
-implementations: [java, dotnet]
+implementations: [java, dotnet, rust]
 resource: dca-java/dca-archunit/src/main/java/dev/domaincentric/dca/archunit/rules/ContextMapRules.java
 tags: [contextmap, archunit]
 resource_dotnet: dca-dotnet/src/DomainCentric.ArchRules/Rules/ContextMapRules.cs
@@ -34,11 +34,11 @@ via() holds at least one channel, and the pair (context, channel) - the channel 
 
 ## Rust reading
 
-Unpublished (dca-rust); planned, not yet implemented. **Held by** a test, reformulated for Rust (graph-test).
+Unpublished (dca-rust); the suite implements it. **Held by** a test, reformulated for Rust (graph-test).
 
-**Selection.** Every upstreams entry.
+**Selection.** Every upstreams entry of every declaring crate, reading context and via. Planned entries are included.
 
-**Check.** via holds at least one channel (api, events), and (context, channel) occurs at most once per context.
+**Check.** via holds at least one channel, each one api or events, and the pair (context, channel) occurs at most once among the entries of one context; two entries towards one context on different channels pass.
 
 ## Implementation
 

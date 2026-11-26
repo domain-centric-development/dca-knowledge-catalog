@@ -38,7 +38,7 @@ Unpublished (dca-rust); the suite implements it. **Held by** a lint or a test (s
 
 **Selection.** Methods of types that implement AggregateRoot, Entity or Value.
 
-**Check.** No method body calls a function of, or constructs, a type that implements DomainService. A parameter of that type alone is not reported.
+**Check.** No method body calls a function of, or constructs, a type that implements DomainService, nor calls a method on one held in a parameter (through its generic bounds), a field of self, or a local binding whose type is written out or that is initialised with one. A parameter of that type alone is not reported.
 
 ## Implementation
 

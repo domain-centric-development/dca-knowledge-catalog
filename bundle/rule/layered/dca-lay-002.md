@@ -36,7 +36,7 @@ No dependency on a class in the global infrastructure package (<base>.infrastruc
 
 Unpublished (dca-rust); the suite implements it. **Held by** the compiler (workspace, graph-test).
 
-**Selection.** Every crate with layer = domain, the shared kernel's included.
+**Selection.** Every crate with layer = domain, the shared kernel's domain crate included.
 
 **Check.** Its Cargo dependencies name no crate with layer = infrastructure or bootstrap. The compiler then refuses every use of such a crate; the graph test refuses the Cargo.toml line.
 

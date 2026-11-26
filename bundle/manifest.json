@@ -1,54 +1,55 @@
 {
-  "bundle_sha256": "27995e315f174e2186f7c93a58aac567c1d98a2be161f3ceebb063adeb3ac362",
+  "bundle_sha256": "02c6f8bcff5f7a4d21126d5670ec9fe8b459450571cbd352745374aae1f21e83",
   "counts": {
     "Decision": 37,
-    "Guide": 21,
+    "Guide": 22,
     "Marker": 36,
     "Note": 1,
     "Pitfall": 64,
     "Process": 1,
     "Recipe": 29,
-    "Reference": 325,
-    "Rule": 155,
-    "Section": 214,
+    "Reference": 353,
+    "Rule": 158,
+    "Section": 220,
     "Template": 51
   },
   "digest_algorithm": "sha256:sorted-path-NUL-resource-normalized-content-NUL",
   "format": "dca-bundle-manifest-v1",
   "library_versions": {
     "dotnet": {
-      "DomainCentric.ArchRules": "0.13.0",
-      "DomainCentric.ArchRules.Xunit": "0.13.0",
+      "DomainCentric.ArchRules": "0.14.0",
+      "DomainCentric.ArchRules.Xunit": "0.14.0",
       "DomainCentric.BuildingBlocks": "0.3.0"
     },
     "java": {
       "archunitSpringModulithVersion": "0.3.0-SNAPSHOT",
-      "archunitVersion": "0.13.0",
+      "archunitVersion": "0.14.0",
       "buildingBlocksVersion": "0.4.0",
       "dcaSpringVersion": "0.3.0"
     }
   },
   "sources": {
     "dca-dotnet": {
-      "revision": "c431d06a6b514c114302d9cd311dadeb80125bdf",
-      "source_sha256": "8c3c36a09c28400d18af98b62ba4bfbe3955db82283ff58119df01f9fd7f3cad"
+      "revision": "bb75f8e734ed11b32411637e70069863d2938112",
+      "source_sha256": "a74a362fc371d821a9848e84692d7fe711aa0d5e7ac0aab9aab2df92c2721f58"
     },
     "dca-guide": {
-      "revision": "87b402537e2a28c80e41dc2ec4d5d5daa385209e",
-      "source_sha256": "e01afdd5ea9211561ef02123154d95daa78144058e436364b6fb4cc7eb72ea47"
+      "dirty": true,
+      "revision": "8541c40b94bcde8388d5a0303ec9add2d0214d4d",
+      "source_sha256": "1c355360f1664b7854d61f0566b1c4e76df4c4959629902d05b9a3d7d92def08"
     },
     "dca-java": {
-      "revision": "58292ecb7421fc17b56ed4d8f11499f897e0a914",
-      "source_sha256": "d1ddeb8f6cdb177004618a6e53751781757273ed58d2f86ac0a18e3c0d983340"
+      "revision": "afb7bd49b27b22a63911d3eb81ffb77d6a3bf1b3",
+      "source_sha256": "8254615a3e8a98b573f0b5a15578b0d22a184275f249039dcc99151bc4a5da2f"
     },
     "dca-knowledge-catalog": {
       "note": "own repository: the carrying commit is the revision; content digest only",
       "revision": null,
-      "source_sha256": "5759ba2070576fd3f5f770ea145017eceb14b93239832bb9f54b8e145cbe49b3"
+      "source_sha256": "6aea4b4b132cb4df1add492c070754971821beca2293ee3a23d2bc30892edb31"
     },
     "dca-rust": {
-      "revision": "2cbceff6bb321c1e24982b71a7c4d06bcd3862e7",
-      "source_sha256": "e7c6de37f091124803be4eafdaf3e29b7d0b38ebf92c39d2023ed95e7986a29b"
+      "revision": "7805b527420a82580d68447e65f9d82d398c84d5",
+      "source_sha256": "3228976b5dcb67d3fbbc8fcf8d316d7bb401b9c7bcba068644d95f3b7737da44"
     }
   }
 }

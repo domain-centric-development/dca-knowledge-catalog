@@ -38,7 +38,7 @@ Unpublished (dca-rust); the suite implements it. **Held by** the compiler (works
 
 **Selection.** Every crate with layer = application.
 
-**Check.** Its Cargo dependencies name no crate of another context, that context's api crate included.
+**Check.** Its Cargo dependencies name no crate of another context, that context's api and events crates included. Another context is a crate whose context is set and differs: a crate with a layer and no context (the shared kernel, bootstrap) is never another context, so every context may depend on the shared kernel; a shared-kernel crate is not selected - its dependency on a context is DCA-STR-002's.
 
 ## Implementation
 

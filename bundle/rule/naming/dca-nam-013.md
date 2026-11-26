@@ -38,9 +38,9 @@ No selected type name - with the use-case suffix or InputPort removed - and no s
 
 Unpublished (dca-rust); the suite implements it. **Held by** a lint or a test (source-test).
 
-**Selection.** Input-port traits and use-case types in application crates, and pub functions of api crates.
+**Selection.** Input-port traits and use-case types in application crates, and structs and enums there whose name ends with UseCase, with or without the input-port role; in api crates (the events crate publishes records, not operations, and is not read), the pub free functions, the methods of traits and the pub methods of types (inherent, and of impls of workspace traits declared outside the api crate).
 
-**Check.** No type name starts with Set or Update followed by a capital, and no function name starts with set_ or update_.
+**Check.** No type name starts with Set or Update followed by a capital, and no function or method name starts with set_ or update_.
 
 ## Implementation
 

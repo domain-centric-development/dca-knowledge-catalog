@@ -27,9 +27,9 @@ For every method that calls Repository.save, Repository.deleteById or a DomainEv
 
 Unpublished (dca-rust); the suite implements it. **Held by** a test, reformulated for Rust (source-test).
 
-**Selection.** Functions of types that implement an input port.
+**Selection.** Functions of types that implement an input port. A port is a field of self, or what an accessor of the transaction unit hands out: unit.things() inside the closure passed to in_transaction or in_transaction_closed, the unit trait found among the bounds of the use case's generics and read through its associated types, generic ones (type Things<'a>) included. The closure returns its future boxed (async move { .. }.scope_boxed()); a call is seen through .await. A local bound by a straight-line let to a port (let things = unit.things();, let repo = &self.things;) counts as that port in its block and the blocks inside, until a later let of the same name shadows it; bindings of if let, while let, match arms, closure parameters and for loops are not followed, and inside their scope they suspend an alias of the same name.
 
-**Check.** A function that calls save or delete on a repository or a DomainEventPublisher does so inside the closure it passes to TransactionBoundary (or a function of the same type that does). Rust has no transactional attribute; the explicit boundary is the only form.
+**Check.** A function that calls save or delete on a repository, or publish on a DomainEventPublisher, does so inside the closure it passes to in_transaction or in_transaction_closed of a TransactionBoundary (or a function of the same type that does). A port the transaction unit hands out is inside by construction. Rust has no transactional attribute; the explicit boundary is the only form.
 
 ## Implementation
 

@@ -39,7 +39,13 @@ in them is invented: a stage that reads an invented look builds it.
 |---|---|
 | Bounded contexts | each context, its responsibility and its subdomain type (core, supporting, generic) |
 | Relationships | upstream and downstream, the pattern, where the translation happens, and the reason |
-| Glossary | one section per context: the terms and the operations as the people who own the domain say them, each with the word the code uses — until the context has code; then they move into its own glossary |
+
+`domain.md` holds no glossary. It describes the contexts, their subdomain types, their relationships and the
+domain as a whole; the details go into each context's own glossary, `spec/<context>/glossary.md`, from the moment
+the context is designed — before it has a line of code: the terms, the operations and the events as the people who
+own the domain say them, each with the word the code uses and its kind. The words shared by several contexts go
+into `spec/shared-kernel/glossary.md`. One place per word: a second copy beside the first drifts apart from it,
+and a stage that reads the stale one plans with words the context no longer uses.
 
 The glossary names **operations as well as terms**, because a verb is a modelling decision, not a
 translation. A domain word can name more than one operation with a different effect: the German

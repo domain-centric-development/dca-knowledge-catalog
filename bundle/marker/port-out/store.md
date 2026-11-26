@@ -40,6 +40,7 @@ Repository
 ## Related mentions in guides (heuristic)
 
 - [Core Rule Categories](/guide/archunit-governance/core-rule-categories.md)
+- [Ports and Use Cases](/guide/language-mappings/ports-and-use-cases.md)
 - [Deviations from the literature](/guide/readme/deviations-from-the-literature.md)
 - [Rules of thumb](/guide/repository-vs-store/rules-of-thumb.md)
 - [Store](/guide/repository-vs-store/store.md)

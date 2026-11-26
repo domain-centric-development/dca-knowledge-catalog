@@ -38,7 +38,7 @@ Unpublished (dca-rust); the suite implements it. **Held by** the compiler (works
 
 **Selection.** Every crate with layer = adapters.
 
-**Check.** Its Cargo dependencies on another context name that context's api crate only. A foreign domain, application or adapters crate is refused by the graph test; anything the api crate does not export is refused by the compiler.
+**Check.** Its Cargo dependencies on another context name that context's api and events crates only. A foreign domain, application or adapters crate is refused by the graph test; anything those crates do not export is refused by the compiler. Another context is a crate whose context is set and differs: a crate with a layer and no context (the shared kernel, bootstrap) is never another context, so every context may depend on the shared kernel; a shared-kernel crate is not selected - its dependency on a context is DCA-STR-002's.
 
 ## Implementation
 

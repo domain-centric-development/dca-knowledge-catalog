@@ -36,7 +36,7 @@ The type is final or a record with final inherited instance fields and no instan
 
 Unpublished (dca-rust); the suite implements it. **Held by** a test, reformulated for Rust (source-test).
 
-**Selection.** Structs in application crates whose name ends with Command.
+**Selection.** Structs in application crates whose name ends with Command. Layers are read from crates with a layer (one crate per layer); in the two-crate form - a context crate without a layer whose layers are top-level modules - this rule reads no layer.
 
 **Check.** No method takes &mut self and no field type is an interior-mutability type.
 

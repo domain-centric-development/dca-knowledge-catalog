@@ -36,7 +36,7 @@ No method - inherited ones included - is a public setter: a name starting with s
 
 Unpublished (dca-rust); the suite implements it. **Held by** a lint or a test (source-test).
 
-**Selection.** Types that implement Entity, aggregate roots included.
+**Selection.** Types that implement Entity, aggregate roots included, with their methods. A type's methods are, as Java reads a class's: its inherent methods and the methods of its impls of workspace traits, a workspace trait's default methods the impl does not write out included; impls of std, core, external and building-block traits are not read.
 
 **Check.** No pub method named set_<name> takes &mut self and exactly one further parameter and returns ().
 

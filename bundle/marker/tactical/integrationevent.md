@@ -87,5 +87,7 @@ public class CartCheckedOutEventPublisher {
 ## Related mentions in guides (heuristic)
 
 - [Service Decomposition](/guide/deployment-patterns/service-decomposition.md)
+- [Event storming by agents, blind](/guide/finding-contexts/event-storming-by-agents-blind.md)
+- [Detailed Structure with All Subdivisions](/guide/package-structure/detailed-structure-with-all-subdivisions.md)
 - [DOMAIN LAYER RULES](/guide/rules/domain-layer-rules.md)
 - [Event-Driven Architecture in Spring Modulith](/guide/spring-modulith/event-driven-architecture-in-spring-modulith.md)

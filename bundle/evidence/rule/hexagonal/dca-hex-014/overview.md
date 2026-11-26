@@ -27,11 +27,11 @@ No such method - or a method of the same class it reaches through calls within t
 
 ## Rust reading
 
-Unpublished (dca-rust); planned, not yet implemented. **Held by** a test, reformulated for Rust (source-test).
+Unpublished (dca-rust); the suite implements it. **Held by** a test, reformulated for Rust (source-test).
 
-**Selection.** Handler functions in the incoming module that the configured router preset registers for GET (for example axum's get(...) or an actix #[get] attribute).
+**Selection.** Handler functions in the incoming module of every adapters crate that a router preset named in [workspace.metadata.dca] routers registers for GET: axum - a free function passed to a routing function of axum (get(show)) or to get chained on one (post(create).get(show)); actix-web - one passed to .to(..) on web::get(), or one carrying #[get(..)] or #[route(..)] with GET; rocket - one carrying #[get(..)] or #[route(..)] with GET. Without a preset nothing is selected. Layers are read from crates with a layer (one crate per layer); in the two-crate form - a context crate without a layer whose layers are top-level modules - this rule reads no layer.
 
-**Check.** No such function calls an input port whose input type is a command (by default a name ending with Command). Without a router preset nothing is selected.
+**Check.** No such function names, in its signature or body, a type of an application crate whose name ends with Command - the input of a command port - and none calls a method on an input port that takes a command (a trait with the input-port role whose UseCase<..> input or a method parameter is a ...Command type, or a type that implements one): a parameter, a local binding whose type is written out, a field of a parameter's struct, or a local bound to one of these by a straight-line let. The same holds for the free functions of the handler's module it calls, one level deep. Not seen: a helper of another module or a method, a call through more than one helper, and a receiver whose type the suite cannot resolve; a handler registered through a router another crate builds is found when that crate is in the workspace. Paths are read from use declarations - those inside function bodies and blocks too, whose scope is approximated by the whole module - and from every other item, the arguments of vec!, matches!, assert!, assert_eq!, assert_ne!, debug_assert!, debug_assert_eq!, debug_assert_ne!, format!, write!, writeln!, print!, println!, eprint!, eprintln! and panic! parsed as expressions (and the pattern of matches!). Not seen: paths inside any other macro invocation, and arguments of those macros that do not parse as expressions.
 
 ## Implementation
 

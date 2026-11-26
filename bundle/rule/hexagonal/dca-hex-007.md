@@ -34,11 +34,11 @@ No dependency on any class in another isolated module root (<other>..), its publ
 
 ## Rust reading
 
-Unpublished (dca-rust); the suite implements it. **Held by** a lint or a test (workspace, graph-test, source-test).
+Unpublished (dca-rust); the suite implements it. **Held by** a lint or a test (workspace, source-test).
 
-**Selection.** Every crate with layer = adapters and the items of its incoming module.
+**Selection.** The incoming module of every crate with layer = adapters (one crate per layer), and every module below it.
 
-**Check.** The crate depends on no crate of another context except that context's api crate; within the crate, the incoming module names no path into another context's crate, the configured event-consumer submodule excepted.
+**Check.** No module there names a path into a crate of another context, the configured event-consumer submodule (event-consumer-module) excepted. The crate's own dependencies on another context are DCA-STR-006's graph check. Paths are read from use declarations - those inside function bodies and blocks too, whose scope is approximated by the whole module - and from every other item, the arguments of vec!, matches!, assert!, assert_eq!, assert_ne!, debug_assert!, debug_assert_eq!, debug_assert_ne!, format!, write!, writeln!, print!, println!, eprint!, eprintln! and panic! parsed as expressions (and the pattern of matches!). Not seen: paths inside any other macro invocation, and arguments of those macros that do not parse as expressions.
 
 ## Implementation
 

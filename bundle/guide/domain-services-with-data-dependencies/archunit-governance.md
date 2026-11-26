@@ -31,6 +31,11 @@ static final ArchRule domain_gateway_interfaces_must_not_extend_output_port =
         .because("DomainGateways are tactical DDD patterns, not hexagonal OutputPorts");
 ```
 
+How the model gets a gateway is checked by the rule catalog: `DCA-TAC-027` (experimental) reports an aggregate,
+entity, value, factory or specification that holds a gateway in a field, returns one, obtains one from a registry or
+a static field of another type, or constructs an implementation. A gateway taken as a parameter and the calls on it
+pass; a domain service and the use case are not selected.
+
 ### Strategy/Callback Rules
 
 Since the Strategy/Callback Pattern defines no interface of its own in the Domain Layer, the existing ArchUnit rules are already sufficient:

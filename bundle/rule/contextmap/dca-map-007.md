@@ -10,7 +10,7 @@ enforced_by: "ContextMapRules#DCA-MAP-007"
 status: enforced
 maturity: released
 rule_set: contextmap
-implementations: [java, dotnet]
+implementations: [java, dotnet, rust]
 resource: dca-java/dca-archunit/src/main/java/dev/domaincentric/dca/archunit/rules/ContextMapRules.java
 tags: [contextmap, archunit]
 resource_dotnet: dca-dotnet/src/DomainCentric.ArchRules/Rules/ContextMapRules.cs
@@ -34,11 +34,11 @@ For every channel in via(), at least one class anywhere below the declaring cont
 
 ## Rust reading
 
-Unpublished (dca-rust); planned, not yet implemented. **Held by** a test, reformulated for Rust (graph-test, source-test).
+Unpublished (dca-rust); the suite implements it. **Held by** a test, reformulated for Rust (graph-test, source-test).
 
-**Selection.** Every implemented upstreams entry.
+**Selection.** Every upstreams entry with status implemented towards an existing other context, reading via. Planned entries and entries towards an unknown context are skipped.
 
-**Check.** For each channel, some source file of the declaring context names a path into the target's api crate (api or events module).
+**Check.** For each channel in via, some module of some crate of the declaring context names a path into that channel of the target - its events crate for events, its api crate for api. Which crate holds the use is not checked here. Paths are read from use declarations - those inside function bodies and blocks too, whose scope is approximated by the whole module - and from every other item, the arguments of vec!, matches!, assert!, assert_eq!, assert_ne!, debug_assert!, debug_assert_eq!, debug_assert_ne!, format!, write!, writeln!, print!, println!, eprint!, eprintln! and panic! parsed as expressions (and the pattern of matches!). Not seen: paths inside any other macro invocation, and arguments of those macros that do not parse as expressions.
 
 ## Implementation
 

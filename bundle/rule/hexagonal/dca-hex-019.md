@@ -38,9 +38,9 @@ Each is placed in the outgoing adapter layer - by default <module>.adapter.outgo
 
 Unpublished (dca-rust); the suite implements it. **Held by** a lint or a test (trait-bound, source-test).
 
-**Selection.** Every impl of a trait that carries the output-port role.
+**Selection.** Every impl of a trait that carries the output-port role. Layers are read from crates with a layer (one crate per layer); in the two-crate form - a context crate without a layer whose layers are top-level modules - this rule reads no layer.
 
-**Check.** The implementing type sits in the outgoing module of an adapters crate. The orphan rule already keeps the impl out of the domain crate, which cannot see the application's port; a test double in the application crate is reported.
+**Check.** The implementing type sits in the outgoing module of an adapters crate, or it is the bridge in an infrastructure or bootstrap crate: a type that names an input port - a field whose type, through generic arguments and the bounds of the type and its impl blocks, names a trait that carries the input-port role or a type that implements one, or such a bound itself - and so answers the output port by driving a use case. The orphan rule already keeps the impl out of the domain crate, which cannot see the application's port; a test double in the application crate is reported.
 
 ## Implementation
 
