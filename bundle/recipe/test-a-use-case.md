@@ -16,7 +16,7 @@ Test a use case once, through its input port, in the wired application: real out
 3. **Arrange the `Given` through the input ports** — call the use cases that create the state, and assert that each succeeded; an ignored result swallows a refusal. An external system's answer is the stub's arrangement (WireMock, WireMock.Net).
 4. **Act once** — call `execute(command)` exactly once.
 5. **Assert the outcome** — the `Result`, and what is stored, read back through the repository or a query the use case uses. A refusal is asserted in the form the context carries it: the exact thrown type, or the exact returned case, with its values.
-6. **Assert an event where it is the outcome** — the published event, observed where the project observes events in tests; and, for a request to an unmanaged system, the request the stub received. Never a call on a double.
+6. **Assert an event where it is the outcome** — the published event, observed where the project observes events in tests (a listener, a recorded publication, the outbox), never the aggregate's list of registered events: an event the aggregate registered but nobody published passes that assertion and reaches no reader. And, for a request to an unmanaged system, the request the stub received. Never a call on a double.
 7. **One behaviour per test**, named after what it proves in the ubiquitous language; the scenario's key never appears in the name.
 
 ## Test-quality checklist

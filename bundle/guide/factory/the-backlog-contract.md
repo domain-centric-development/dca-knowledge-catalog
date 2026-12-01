@@ -105,8 +105,11 @@ would build differently, what seems to hold already and what the rules would ref
 the project's own code as far as the change reaches and names the decisions its plan would otherwise
 stop for — a write across a context boundary, a type two contexts would share, a test that pins the
 behaviour the change alters — and the criteria that hold already. Where a source
-decides, the story is corrected without a question; the cited file, line and word are checked by a
-script first, so an invented source becomes a question, never a correction. What stays open joins the
+decides, the story is corrected without a question; a reader cites its source by an anchor — a glossary term or
+a heading, a criterion's key, a table row by its first cell, a code symbol by its definition — and the gate finds
+the anchor and the cited word in its section, so an invented source becomes a question, never a correction, and a
+line moved around the anchor stops nothing. A record from before anchors cites a line; where that line moved and
+the word stands elsewhere in the file, the record is stale and the readers read again. What stays open joins the
 question pass below. The record — the story's digest, each reader's state, every row and what became
 of it — lies beside the story as `review.md`, and from the contract that brings it a release waits for
 it. A question a run still asks is checked against it: if the story's sources showed it, the miss is

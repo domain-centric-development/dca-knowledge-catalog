@@ -32,10 +32,11 @@ never as a question to a person.
 
 **The builder stages share one context, the judge never the builder's.** By default plan, test and
 build run one after another in a single context, each still writing its own file and each still gated.
-After the build gate the review perspectives read the built change, each in a context of its own; then
-tidy continues the builder's context where the tool can resume a session — a fresh one where it cannot —
-and fixes the review findings of its change. That costs less, because each stage builds on what the one before read instead of reading it
-again. What it gives up is that the build stage knows how the tests were written. The gate compensates
+After the build gate one review reads the built change in a context of its own; then tidy starts a fresh
+session, told what to read — the change, the list of changed files and the review's kept findings — and fixes
+the findings of its change. Resuming the builder's context for tidy re-read the whole build for a small change,
+so tidy does not. Sharing the builder stages still costs less, because each stage builds on what the one before
+read instead of reading it again. What it gives up is that the build stage knows how the tests were written. The gate compensates
 for that: it binds the red proof to the tests as they were seen failing, and a check outside the shared
 context confirms that the red proof exists and runs the build and tidy gates again. The judge starts in
 a context of its own, because a review by the context that wrote the code is the self-assessment the
@@ -116,13 +117,13 @@ The **tidy** stage is the refactor half of red–green–refactor, which the bui
 leaves undone. It works only inside the story's footprint, changes no test and changes no behaviour.
 A tidy stage that changes nothing and says why is finished, not skipped.
 
-The **judge** stage reviews the change from three perspectives that always run — Domain-Driven
-Design (the model and its language), hexagonal architecture (the boundaries and the direction of the
-dependencies) and clean code (the craft) — with a file and a line behind every finding, and returns
-one of three verdicts (below). The three are the outside view and name no method. A project adds
-further perspectives, the most common one being the conformance to its own architecture — for a
-domain-centric one, its conventions, building blocks and rules; it cannot switch the three off,
-because a review without the boundaries is not a review of a domain-centric architecture.
+The **judge** stage decides whether the story goes on, and returns one of three verdicts (below). It does
+not review the change a second time: the one review before tidy checked it against the rule sets — by default
+Domain-Driven Design (the model and its language), hexagonal architecture (the boundaries and the direction of
+the dependencies) and clean code (the craft), the outside view that names no method. A project adds further rule
+sets, the most common one being the conformance to its own architecture — for a domain-centric one, its
+conventions, building blocks and rules. The judge checks every finding tidy marks fixed against the code and
+confirms the open ones, each with its anchor behind it.
 
 The **document** stage brings the glossary, the context map and the project's reader documentation
 in line with what the story changed, and it carries the same duty of proof as the code: every path,

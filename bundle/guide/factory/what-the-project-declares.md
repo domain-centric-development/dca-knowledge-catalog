@@ -29,7 +29,7 @@ the review finding more is the project's to measure. A stage run in its own proc
 project — its skills, its settings, the craft the profile names — and not the plugins or servers of
 whoever starts it, so two people get the same pipeline.
 
-Two consequences. Adding a capability (a formatter, a second test source set, another review
-perspective) is a line in that file, not an edit to a stage. And a stage that would break in a
+Two consequences. Adding a capability (a formatter, a second test source set, another rule set
+for a writing stage to carry and the review to check) is a line in that file, not an edit to a stage. And a stage that would break in a
 project without your domain in it is wrong: the process is general, the project's knowledge is the
 project's.

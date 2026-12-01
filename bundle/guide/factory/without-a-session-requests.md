@@ -13,7 +13,10 @@ write a **request**: one file that says what they want, checked when it is writt
 once. The factory then is a process of its own: a page on the same machine shows its views, turns every press into
 a request and keeps the factory working them while it is open — a story that runs never holds a request up, and a
 story asked to run now takes the next free place before the backlog. Working the backlog off on its own is
-separate: `up` turns it on, `down` off, and nothing else stops with it.
+separate, and stopping is a verb, never a signal. `up` turns it on. `drain` turns it off and keeps the factory
+up: it takes no new story, and the stories that run finish. `drain --down` then ends the factory once the last of
+them is done. `down` ends it after its running stage. Each verb writes one record the factory reads between stages,
+between stories and while it waits, so the same word stops it on every system; the page's stop button is `drain`.
 
 The page opens on where the factory stands: the cycle's four steps side by side, each with its count, the one item
 that matters most there and the one thing to do about it — which item, the factory decides. Under them sits the

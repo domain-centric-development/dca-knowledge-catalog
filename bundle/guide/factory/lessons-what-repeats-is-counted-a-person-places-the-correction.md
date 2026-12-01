@@ -55,6 +55,20 @@ and correct what it finds.
 
 ### Findings that are worth a row
 
+**One review, rule sets by id.** There is one review skill, which holds the procedure and the format, and a
+perspective is a rule set: a skill whose every rule carries a stable id, written `{#<skill>/<slug>}` beside the rule.
+The rule sets a story is checked against are the carriers its writing stages load — plan, test, build and tidy —
+that declare rule ids, so what is checked is by construction what was written with; a rule of a skill no writing
+stage carries is dropped as `not-a-stage-carrier`. The runner starts one review process per story with all of them.
+A project's own skill with rule ids counts the same way once a person names it as a carrier; the setup check
+proposes it and never adds it.
+
+**A finding is anchored or dropped.** The review writes one block per finding: the place, the anchor — a line of
+the project's instructions, `rule:<skill>/<slug>`, or `term:<word>` from the glossary —, the severity, `must-fix`
+or `should-fix`, and the defect. A deterministic sift keeps only findings whose anchor resolves and whose line the
+story changed, writes them into `reviews.md`, the one file tidy and the judge read, and counts the dropped ones
+with their reason; a report not in the form goes back to its reviewer once.
+
 The reviewers write only findings anchored in a rule — a line of the project's instructions, a rule of the method, a
 glossary word — on the story's own lines; none is a good result, a matter of taste is no finding, and a finding the
 project already holds open is referenced, not written again. Tidy marks a review finding of its change `fixed-by-tidy`
