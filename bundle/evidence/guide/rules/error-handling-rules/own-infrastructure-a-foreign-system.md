@@ -25,8 +25,10 @@ answer for it: choose another provider, try again later, carry on without the ma
   (`PaymentProviderUnavailableException`) where the context throws. Either way the transaction rolls back.
 
 **Which systems are foreign is read from the context map, not decided per failure.** A system the context declares
-as an external system it talks to (`@ExternalUpstream`) is foreign; every other piece of infrastructure is the
-system's own. A failure of a foreign system that the port does not declare stays unexpected — the declaration is the
+as an external system it talks to (`@ExternalUpstream`) is foreign, and so is every neighbouring context: its
+failure is part of the port's contract and the adapter translates it whatever the transport — a REST call or an
+in-process call through the neighbour's `api/` — because the owner decides, not the transport. Only the context's
+own store and broker are its own infrastructure. A failure of a foreign system that the port does not declare stays unexpected — the declaration is the
 list of what the caller is meant to answer.
 
 A caller with nobody to answer — an event consumer — throws the case back as an exception, so the delivery is

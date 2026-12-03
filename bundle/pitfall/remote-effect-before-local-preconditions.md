@@ -40,7 +40,7 @@ return transactionBoundary.inTransaction(() -> { … });       // short transact
 
 **Compensation that only half works is the usual outcome.** Three details decide whether it runs at all, and each of them is easy to get wrong in a way no test notices:
 
-- **Catch every way out, not the convenient one.** A release attached to the ordinary failure type alone leaves the effect behind for everything else — an error the runtime raises rather than an exception the code expects, a failure type somebody narrowed the filter to. The release swallows its own failures anyway, so the widest catch the language offers costs nothing.
+- **Release on every way out, swallow only what the port declares.** The outer catch around the operation may be the widest the language offers — an error the runtime raises leaves the effect behind as surely as the expected failure — because it releases and rethrows the original unchanged. The release itself catches only its port's declared failure and its own deadline, never a catch-all: a bug or a failure of the context's own store must not vanish into a log line. A neighbouring context's failure counts as the port's declared failure whatever the transport, because the owner decides, not the transport.
 - **Do not run the release under what killed the operation.** Where the work can be cancelled or timed out, passing that same cancellation to the release aborts it before it reaches the other system — precisely the case it exists for. Give the release its own deadline.
 - **Say what an interrupted process leaves.** If it dies between the effect and the release, the effect is orphaned and only reconciliation finds it. A record that omits this teaches the reader that compensation is a guarantee.
 

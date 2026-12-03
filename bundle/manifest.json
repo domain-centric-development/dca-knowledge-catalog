@@ -1,5 +1,5 @@
 {
-  "bundle_sha256": "614a2cff4e9170901632c8b0d34e2e421a9f91d1783af5346d8a4fd6658d0a04",
+  "bundle_sha256": "ce8fa658ed362b472e9f9d5e68009b644b2ed17aeb648966b740a6021461aa0d",
   "counts": {
     "Decision": 37,
     "Guide": 22,
@@ -34,17 +34,17 @@
       "source_sha256": "a74a362fc371d821a9848e84692d7fe711aa0d5e7ac0aab9aab2df92c2721f58"
     },
     "dca-guide": {
-      "revision": "ec3165f4273341df5a8616d415d26e6a48741f6c",
-      "source_sha256": "7c7671a015632de53d1f2a369d573de04ba46e25e7b2292abc06b8686efdd1e4"
+      "revision": "77fb5109231e3cc9db2b989b8bd18aa390bfd78e",
+      "source_sha256": "5b28fcad8191d55bf50620e45eac21b86a46ad0ebb55c20374c8a9e9bb1f2efe"
     },
     "dca-java": {
-      "revision": "afb7bd49b27b22a63911d3eb81ffb77d6a3bf1b3",
-      "source_sha256": "8254615a3e8a98b573f0b5a15578b0d22a184275f249039dcc99151bc4a5da2f"
+      "revision": "5e550097ee22241c79192c0c36f62b40b2c81ddf",
+      "source_sha256": "068de5494fdb230e87c39d547f86e62ba62c048f9f90ede0628987231607189f"
     },
     "dca-knowledge-catalog": {
       "note": "own repository: the carrying commit is the revision; content digest only",
       "revision": null,
-      "source_sha256": "0ef23a40d86eca301a8303eed5ab4faecad5e15b71098d3ab4ff2ed0fdc50978"
+      "source_sha256": "1097d83511fe817d29bd62445a5a7c547a1b676938bb2c01975be03b17a57ba9"
     },
     "dca-rust": {
       "revision": "7805b527420a82580d68447e65f9d82d398c84d5",
