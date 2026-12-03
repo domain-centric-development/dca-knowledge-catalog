@@ -50,6 +50,7 @@ Domain Object"
 
 - [A foundation, an inflow, the cycle](/guide/factory/a-foundation-an-inflow-the-cycle.md)
 - [Building one: what actually holds](/guide/factory/building-one-what-actually-holds.md)
+- [Lessons: what repeats is counted, a person places the correction](/guide/factory/lessons-what-repeats-is-counted-a-person-places-the-correction.md)
 - [Several factories on one backlog](/guide/factory/several-factories-on-one-backlog.md)
 - [The stages and their hand-over files](/guide/factory/the-stages-and-their-hand-over-files.md)
 - [Three parts](/guide/factory/three-parts.md)
