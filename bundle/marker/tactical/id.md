@@ -40,9 +40,9 @@ public record ProductId(UUID value) implements Id {
 
 ## Related mentions in guides (heuristic)
 
-- [Complete Test Suites](/guide/archunit-governance/complete-test-suites.md)
 - [Core Rule Categories](/guide/archunit-governance/core-rule-categories.md)
 - [Building blocks, as the library defines them](/guide/elements/building-blocks-as-the-library-defines-them.md)
+- [Lessons: what repeats is counted, a person places the correction](/guide/factory/lessons-what-repeats-is-counted-a-person-places-the-correction.md)
 - [Open Host Service Pattern](/guide/integration-patterns/open-host-service-pattern.md)
 - [6. JWT Claims Design](/guide/jwt-implementation-guide/6-jwt-claims-design.md)
 - [Building Blocks](/guide/language-mappings/building-blocks.md)
