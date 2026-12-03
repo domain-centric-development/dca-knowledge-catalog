@@ -112,6 +112,13 @@ def _revision(path: Path, files: list[Path]) -> str | None:
     # A generated-output commit must not invalidate its own manifest.
     if not files:
         return None
+    # In a shallow clone the history ends at the fetched commit, and `git log -1 -- <files>` answers that commit for
+    # every file older than it: a revision no full checkout names, so the bundle would differ by checkout depth.
+    shallow = subprocess.run(["git", "-C", str(path), "rev-parse", "--is-shallow-repository"],
+                             capture_output=True, text=True)
+    if shallow.returncode == 0 and shallow.stdout.strip() == "true":
+        raise SystemExit(f"error: {path} is a shallow clone — the revision of its sources needs the full history "
+                         "(clone it with full depth, or `git fetch --unshallow`)")
     result = subprocess.run(["git", "-C", str(path), "log", "-1", "--format=%H", "--",
                              *(p.relative_to(path).as_posix() for p in files)], capture_output=True, text=True)
     return result.stdout.strip() or None if result.returncode == 0 else None

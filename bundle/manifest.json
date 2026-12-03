@@ -44,7 +44,7 @@
     "dca-knowledge-catalog": {
       "note": "own repository: the carrying commit is the revision; content digest only",
       "revision": null,
-      "source_sha256": "1097d83511fe817d29bd62445a5a7c547a1b676938bb2c01975be03b17a57ba9"
+      "source_sha256": "752a8b9ef24814ff2253fd8209291dea4ab22bb3293f045b289487d2089df1b0"
     },
     "dca-rust": {
       "revision": "7805b527420a82580d68447e65f9d82d398c84d5",
