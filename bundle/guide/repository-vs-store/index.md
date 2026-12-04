@@ -1,5 +1,6 @@
 # repository-vs-store
 
+- [A specification as a query](a-specification-as-a-query.md) — A specification exists so a port can be asked for what matches it. A repository or store method may take a
 - [Decision matrix](decision-matrix.md) — Decision matrix
 - [Is it an aggregate?](is-it-an-aggregate.md) — The choice between the two ports follows from one question asked first: is the concept an aggregate? Neither its name
 - [Repository](repository.md) — Collection-like interface for Aggregate Roots (Evans, Vernon).

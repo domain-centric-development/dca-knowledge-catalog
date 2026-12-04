@@ -16,7 +16,7 @@ governs it stay in that node; this file carries the skeleton only.
 ## `{Name}Specification.java` — specification (domain layer)
 
 ```java
-package {basePackage}.{context}.domain.{concept};
+package {basePackage}.{context}.domain.model.{aggregate};
 
 import dev.domaincentric.dca.buildingblocks.ddd.tactical.Specification;
 
@@ -46,29 +46,30 @@ knows *what* it checks from the name alone.
 
 ## Combining specifications
 
-Composite specifications let callers build complex rules from simple ones without
-touching the leaf classes:
+The combinators come from the building blocks — never write `AndSpecification` and friends yourself. They are
+immutable records holding their operands, so an adapter can walk them:
 
 ```java
-public final class AndSpecification<{T}> implements Specification<{T}> {
+Specification<{T}> rule = new {Name}Specification(criterion)
+        .and(new {Other}Specification(value).not())
+        .or(Specification.anyOf(List.of(first, second)));
+```
 
-    private final Specification<{T}> left;
-    private final Specification<{T}> right;
+## Translating in the outgoing adapter
 
-    public AndSpecification(final Specification<{T}> left, final Specification<{T}> right) {
-        this.left = left;
-        this.right = right;
-    }
+A port method may take the specification (`List<{T}> findAll(Specification<{T}> spec)`); its adapter translates the
+tree — the composites generically, each leaf type by a mapping it owns — and refuses a leaf it cannot translate:
 
-    @Override
-    public boolean isSatisfiedBy(final {T} candidate) {
-        return left.isSatisfiedBy(candidate) && right.isSatisfiedBy(candidate);
-    }
+```java
+private String toPredicate(final Specification<{T}> spec) {
+    if (spec instanceof AndSpecification<{T}> s) return "(" + toPredicate(s.left()) + " AND " + toPredicate(s.right()) + ")";
+    if (spec instanceof OrSpecification<{T}> s) return "(" + toPredicate(s.left()) + " OR " + toPredicate(s.right()) + ")";
+    if (spec instanceof NotSpecification<{T}> s) return "NOT " + toPredicate(s.negated());
+    // AllOfSpecification / AnyOfSpecification: join s.operands() with AND / OR; empty → TRUE / FALSE
+    if (spec instanceof {Name}Specification s) return /* the leaf's predicate from its values */;
+    throw new {Untranslatable}Exception(spec); // never load everything and filter in memory
 }
 ```
 
-Provide `and` / `or` / `not` combinators (as default methods on a shared base or
-as explicit composites) so rules compose in the ubiquitous language. A
-specification tests an in-memory candidate; when the question is really "which
-stored objects match", that is a repository query, not a specification — see the
-decision link.
+`isSatisfiedBy` stays for a candidate already in hand. When the question is only "which stored objects match" and
+the rule has no domain name, that is a plain repository query, not a specification — see the decision link.

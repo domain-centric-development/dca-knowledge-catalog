@@ -12,7 +12,7 @@ evidence_for: "/guide/spring-modulith/event-driven-architecture-in-spring-moduli
 | Aspect | Domain Event | Integration Event |
 |--------|--------------|-------------------|
 | **Scope** | Within module | Across modules |
-| **Package** | `internal/domain/event/` | `events/` (published) |
+| **Package** | `internal/domain/model/<aggregate>/` | `events/` (published) |
 | **Marker** | Optional `DomainEvent` | `@Externalized("<target>")` ⭐ |
 | **Serialization** | Not required | Required |
 | **Versioning** | Not required | Required |

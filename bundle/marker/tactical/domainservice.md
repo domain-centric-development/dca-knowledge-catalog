@@ -46,4 +46,5 @@ Software"
 - [Problem Statement](/guide/domain-services-with-data-dependencies/problem-statement.md)
 - [Application Layer (Use Cases / Application Business Rules)](/guide/elements/application-layer-use-cases-application-business-rules.md)
 - [Domain services over supplied facts](/guide/integration-patterns/domain-services-over-supplied-facts.md)
+- [Cutting the domain model](/guide/package-structure/cutting-the-domain-model.md)
 - [DOMAIN LAYER RULES](/guide/rules/domain-layer-rules.md)

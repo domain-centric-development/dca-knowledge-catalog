@@ -16,6 +16,7 @@ tags: [guide, section]
 7. [Tuning the Rule Catalog](#tuning-the-rule-catalog)
 8. [Best Practices](#best-practices)
 9. [CI/CD Integration](#cicd-integration)
-10. [Common Pitfalls and Solutions](#common-pitfalls-and-solutions)
+10. [The Rule Suite's Output](#the-rule-suites-output)
+11. [Common Pitfalls and Solutions](#common-pitfalls-and-solutions)
 
 ---

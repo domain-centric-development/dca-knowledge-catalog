@@ -16,9 +16,8 @@ governs it stay in that node; this file carries the skeleton only.
 ## `{Name}{PastTense}.java` — the domain event
 
 ```java
-package {basePackage}.{context}.domain.event;
+package {basePackage}.{context}.domain.model.{aggregate};
 
-import {basePackage}.{context}.domain.model.{Name}Id;
 import dev.domaincentric.dca.buildingblocks.ddd.tactical.DomainEvent;
 import java.time.Instant;
 import java.util.UUID;

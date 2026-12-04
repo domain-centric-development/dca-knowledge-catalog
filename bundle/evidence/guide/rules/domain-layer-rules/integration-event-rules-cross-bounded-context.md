@@ -44,8 +44,8 @@ flowchart TD
     DELIVER -- several --> BROKER["Message broker<br><i>Kafka, RabbitMQ, …</i>"]
 ```
 
-**Domain event** — part of the domain model, so `{context}/domain/model/` or an own
-`{context}/domain/event/` segment, whichever keeps the package readable. Named in the past
+**Domain event** — part of the domain model, so it lives beside the aggregate that raises it in
+`{context}/domain/model/<aggregate>/`. Named in the past
 tense (`OrderCreated`), may carry domain objects, carries a timestamp (`DCA-ADV-008`) and no
 schema version (`DCA-ADV-007`).
 

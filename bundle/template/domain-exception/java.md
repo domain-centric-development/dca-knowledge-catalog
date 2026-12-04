@@ -16,7 +16,7 @@ governs it stay in that node; this file carries the skeleton only.
 ## `{Rule}Violated.java` — an invariant would break
 
 ```java
-package {basePackage}.{context}.domain.model;
+package {basePackage}.{context}.domain.model.{aggregate};
 
 import dev.domaincentric.dca.buildingblocks.ddd.tactical.DomainException;
 

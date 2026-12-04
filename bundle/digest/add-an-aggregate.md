@@ -7,7 +7,7 @@ Add an aggregate root: the transactional consistency boundary that owns its inva
 ## Steps (first sentence each)
 
 1. **Model the boundary** — one aggregate = one consistency boundary.
-2. **Generate from the [aggregate template](/template/aggregate-root.md)**: `{Name}Id` (typed identity) and `{Name}` (root extends `BaseAggregateRoot`) in the domain model package `domain/model/`, `{Name}Created` (domain event) in `domain/event/`.
+2. **Generate from the [aggregate template](/template/aggregate-root.md)**: `{Name}Id` (typed identity) and `{Name}` (root extends `BaseAggregateRoot`) in a package of its own, `domain/model/{aggregate}/` — never directly in `domain/model/`, never beside another root ([Aggregate packages](/decision/aggregate-packages.md)), `{Name}Created` (domain event), its f…
 3. **Enforce invariants in a factory** — `static {Name} create(...)` validates and registers the creation event.
 4. **Register domain events** on every meaningful state change; the use case publishes + clears them after save.
 5. **Add the repository** — interface `{Name}Repository extends Repository<{Name}, {Name}Id>` in `application/shared/` (output port), implementation in `adapter/outgoing/` ([Deviations from the literature](/guide/readme/deviations-from-the-literature.md)).

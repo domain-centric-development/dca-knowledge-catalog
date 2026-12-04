@@ -13,6 +13,7 @@ DCA distinguishes two kinds of persistence-shaped output ports. Both `extend Out
 - [Repository](/guide/repository-vs-store/repository.md)
 - [Store](/guide/repository-vs-store/store.md)
 - [Is it an aggregate?](/guide/repository-vs-store/is-it-an-aggregate.md)
+- [A specification as a query](/guide/repository-vs-store/a-specification-as-a-query.md)
 - [Decision matrix](/guide/repository-vs-store/decision-matrix.md)
 - [Rules of thumb](/guide/repository-vs-store/rules-of-thumb.md)
 - [Why the distinction matters](/guide/repository-vs-store/why-the-distinction-matters.md)

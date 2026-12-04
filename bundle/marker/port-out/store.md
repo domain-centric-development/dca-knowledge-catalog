@@ -42,6 +42,7 @@ Repository
 - [Core Rule Categories](/guide/archunit-governance/core-rule-categories.md)
 - [Ports and Use Cases](/guide/language-mappings/ports-and-use-cases.md)
 - [Deviations from the literature](/guide/readme/deviations-from-the-literature.md)
+- [Is it an aggregate?](/guide/repository-vs-store/is-it-an-aggregate.md)
 - [Rules of thumb](/guide/repository-vs-store/rules-of-thumb.md)
 - [Store](/guide/repository-vs-store/store.md)
 - [ERROR HANDLING RULES](/guide/rules/error-handling-rules.md)

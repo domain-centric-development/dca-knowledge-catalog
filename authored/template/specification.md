@@ -9,7 +9,7 @@ applies_to: [java]
 framework: [framework-neutral]
 ---
 
-Domain-free skeleton for the **Specification pattern**: a business rule expressed as a first-class, immutable domain object that answers a single yes/no question via `isSatisfiedBy(candidate)`. Use it to make a named business rule reusable across validation, selection, and construction, and combinable (`and`/`or`/`not`) into richer rules. It implements the generic `Specification<T>` marker (which declares `boolean isSatisfiedBy(T candidate)`), lives in the domain layer, carries **no** Spring annotation, and its type name ends with `Specification`. Replace `{Name}` / `{T}` (the candidate type) / `{context}` / `{basePackage}`.
+Domain-free skeleton for the **Specification pattern**: a business rule expressed as a first-class, immutable domain object that answers a single yes/no question via `isSatisfiedBy(candidate)`. Use it to make a named business rule reusable across validation, selection, and construction, and combinable with the building blocks' `and`/`or`/`not`/`allOf`/`anyOf` into a tree an outgoing adapter translates into a query. Its state is values (value objects, ids), never a lambda, so the adapter can map the leaf type to a predicate. It implements the generic `Specification<T>` marker (which declares `boolean isSatisfiedBy(T candidate)`), lives in the domain layer, carries **no** Spring annotation, and its type name ends with `Specification`. Replace `{Name}` / `{T}` (the candidate type) / `{context}` / `{basePackage}`.
 
 ## Languages
 

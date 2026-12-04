@@ -52,5 +52,3 @@ architecture-tests:
     - merge_requests
     - main
 ```
-
----

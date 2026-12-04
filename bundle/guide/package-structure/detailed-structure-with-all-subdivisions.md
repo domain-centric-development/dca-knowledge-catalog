@@ -13,16 +13,18 @@ com.company.project
 ├── order/ (bounded context)
 │   ├── domain/
 │   │   ├── model/
-│   │   │   ├── Order.java (Aggregate Root)
-│   │   │   ├── OrderId.java (Value Object)
-│   │   │   ├── OrderLine.java (Entity)
-│   │   │   ├── OrderStatus.java (Value Object/Enum)
-│   │   │   └── OrderAlreadyShippedException.java (Domain Exception — beside the model, no exception/ package)
-│   │   ├── service/
-│   │   │   └── PricingService.java (Domain Service)
-│   │   └── event/
-│   │       ├── OrderCreated.java (Domain Event)
-│   │       └── OrderCancelled.java (Domain Event)
+│   │   │   ├── OrderId.java (Value Object — an identity two aggregates use)
+│   │   │   ├── order/ (aggregate package)
+│   │   │   │   ├── Order.java (Aggregate Root)
+│   │   │   │   ├── OrderLine.java (Entity)
+│   │   │   │   ├── OrderStatus.java (Value Object/Enum)
+│   │   │   │   ├── OrderCreated.java (Domain Event — raised by Order, beside it)
+│   │   │   │   ├── OrderCancelled.java (Domain Event)
+│   │   │   │   └── OrderAlreadyShippedException.java (Domain Exception — beside its aggregate, no exception/ package)
+│   │   │   └── returnrequest/ (aggregate package)
+│   │   │       └── ReturnRequest.java (Aggregate Root — refers to the order by OrderId)
+│   │   └── service/
+│   │       └── PricingService.java (Domain Service)
 │   │
 │   ├── application/ (use-case focused - each use case self-contained)
 │   │   ├── createorder/ (use case folder - lowercase, contains ALL related files)
@@ -168,12 +170,7 @@ com.company.project
 │   │   │   ├── Price.java
 │   │   │   ├── ProductId.java  #  Shared product identifier
 │   │   │   └── UserId.java     #  Shared user identifier
-│   │   └── specification/ (Specification pattern implementations)
-│   │       ├── CompositeSpecification.java
-│   │       ├── AndSpecification.java
-│   │       ├── OrSpecification.java
-│   │       ├── NotSpecification.java
-│   │       └── SpecificationVisitor.java
+│   │   #  Specification combinators (and, or, not, allOf, anyOf): dca-building-blocks, beside Specification<T>
 │   └── common/
 │       └── annotation/ (Custom framework-free annotations read across contexts, e.g. AsyncInitialize.java)
 │

@@ -87,12 +87,7 @@ sharedkernel/                      # @SharedKernel on package-info.java
 │   │   ├── Price.java             # Common price value object
 │   │   ├── ProductId.java         # Shared product identifier
 │   │   └── UserId.java            # Shared user identifier
-│   └── specification/             # Specification Pattern Implementation
-│       ├── CompositeSpecification.java
-│       ├── AndSpecification.java
-│       ├── OrSpecification.java
-│       ├── NotSpecification.java
-│       └── SpecificationVisitor.java
+│   #  Specification combinators (and, or, not, allOf, anyOf) come from the building blocks, not from here
 │
 └── (no adapters: the DomainEventPublisher and TransactionBoundary implementations
      come from the dca-spring dependency — see below)

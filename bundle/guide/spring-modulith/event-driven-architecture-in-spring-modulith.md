@@ -15,7 +15,7 @@ Spring Modulith supports two types of events that align with [Domain-Driven Desi
 
 **Purpose:** Communication within bounded context (module)
 
-**Location:** `{module}/internal/domain/event/` OR `{module}/events/` if kept internal
+**Location:** `{module}/internal/domain/model/<aggregate>/`, beside the aggregate that raises it
 
 **Characteristics:**
 - Scope: Same module, can cross aggregates within module
@@ -28,7 +28,7 @@ Spring Modulith supports two types of events that align with [Domain-Driven Desi
 
 **Example:**
 ```java
-// order/internal/domain/event/OrderCreated.java
+// order/internal/domain/model/order/OrderCreated.java
 public record OrderCreated(
     UUID orderId,
     CustomerId customerId,
@@ -80,7 +80,7 @@ public record OrderCreatedEvent(
 | Aspect | Domain Event | Integration Event |
 |--------|--------------|-------------------|
 | **Scope** | Within module | Across modules |
-| **Package** | `internal/domain/event/` | `events/` (published) |
+| **Package** | `internal/domain/model/<aggregate>/` | `events/` (published) |
 | **Marker** | Optional `DomainEvent` | `@Externalized("<target>")` ⭐ |
 | **Serialization** | Not required | Required |
 | **Versioning** | Not required | Required |
@@ -508,8 +508,8 @@ The **Event Mapper** is the outbound equivalent of ACL - it translates internal 
 ```text
 Producing Module (Order):
 │
-├── domain/event/
-│   └── OrderCreated.java             # Internal domain event
+├── domain/model/order/
+│   └── OrderCreated.java             # Internal domain event, beside the Order aggregate
 │
 ├── adapter/outgoing/messaging/       # the channel this adapter speaks to
 │   ├── OrderEventMapper.java            translates domain event → contract
@@ -540,7 +540,7 @@ Producing Module (Order):
 
 ```java
 // Internal Domain Event (Order's domain language)
-package com.company.project.order.domain.event;
+package com.company.project.order.domain.model.order;
 
 public record OrderCreated(
     OrderId orderId,                   // Domain value object

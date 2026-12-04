@@ -9,7 +9,7 @@ applies_to: [java]
 framework: [framework-neutral]
 ---
 
-Domain-free skeleton for an aggregate root: the consistency boundary that enforces invariants and registers domain events. Replace `{Name}` / `{context}` / `{basePackage}`. The domain layer is framework-free — no Spring/JPA annotations.
+Domain-free skeleton for an aggregate root: the consistency boundary that enforces invariants and registers domain events. Replace `{Name}` / `{context}` / `{basePackage}` / `{aggregate}` (the aggregate's own package below `domain/model/`, lowercase — every aggregate gets one, see [Aggregate packages](/decision/aggregate-packages.md)). `{Name}Id` stays in the aggregate package while only this aggregate uses it; once another aggregate refers to it, it moves up into `domain/model/`. The domain layer is framework-free — no Spring/JPA annotations.
 
 ## Languages
 
@@ -24,4 +24,5 @@ further language is one more file rather than a second copy of this node.
 - Guide: [Layer elements](/guide/elements.md) · [Layer rules](/guide/rules.md)
 - Recipe: [Add an aggregate](/recipe/add-an-aggregate.md)
 - Pitfall: [Reconstitution raises the creation event](/pitfall/reconstitution-raises-creation-event.md)
+- Decision: [Aggregate packages](/decision/aggregate-packages.md) — one package per aggregate below the model package
 - Decision: [Ownership as a marker](/decision/ownership-as-a-marker.md) — an aggregate that belongs to someone also implements `Owned<OwnerId>`

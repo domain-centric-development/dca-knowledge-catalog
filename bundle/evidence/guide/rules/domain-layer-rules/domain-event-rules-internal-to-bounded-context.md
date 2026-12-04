@@ -13,9 +13,9 @@ evidence_for: "/guide/rules/domain-layer-rules.md#domain-event-rules-internal-to
 - A domain event's name is the term plus the past participle of the operation's code word in the
   glossary: the operation *place* on an order gives `OrderPlaced`, never `OrderSubmitted` beside it
 - Domain Events represent something that happened in the domain
-- Domain Events are part of the domain model: `{context}/domain/model/`, or an own
-  `{context}/domain/event/` segment once the model package grows. `DCA-ADV-002` requires the
-  domain layer, not a segment within it
+- Domain Events are part of the domain model: they live in the package of the aggregate that raises them,
+  `{context}/domain/model/<aggregate>/` — there is no separate domain `event/` package (`DCA-TAC-032`,
+  experimental). `DCA-ADV-002` requires only the domain layer
 - Domain Events enable eventual consistency within bounded context
 - Domain Events emitted by aggregates during state changes
 - Domain Events published by use cases via DomainEventPublisher (Output Port)

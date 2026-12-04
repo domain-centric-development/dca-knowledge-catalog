@@ -50,4 +50,5 @@ public class LineItem implements Entity<LineItem, LineItemId> {
 - [Complete Test Suites](/guide/archunit-governance/complete-test-suites.md)
 - [Core Rule Categories](/guide/archunit-governance/core-rule-categories.md)
 - [Key Differences](/guide/clean-architecture-comparison/key-differences.md)
+- [Cutting the domain model](/guide/package-structure/cutting-the-domain-model.md)
 - [DOMAIN LAYER RULES](/guide/rules/domain-layer-rules.md)

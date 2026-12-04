@@ -21,10 +21,10 @@ the application has not declared.
 
 **For an expected failure the port's caller can answer** - a uniqueness only the store can
 see, or a foreign system behind the port that refused or did not answer (a payment provider, a
-mail provider: an external system on the context map), or a neighbouring context that refused
-or did not answer, whether over the network or in-process through its api - the owner decides,
-not the transport. A failure of the context's own infrastructure - its own store, its broker -
-is no part of the contract and stays the platform's own exception.
+mail provider: an external system on the context map), or a neighbouring context that refused or
+did not answer, whether over the network or in-process through its api - the owner decides, not
+the transport. A failure of the context's own infrastructure - its own store, its broker - is no
+part of the contract and stays the platform's own exception.
 
 **Inside the transaction.** The use case may catch it inside its transaction and return a
 refusal: a returned `Refusal` rolls the transaction back like the exception would have.

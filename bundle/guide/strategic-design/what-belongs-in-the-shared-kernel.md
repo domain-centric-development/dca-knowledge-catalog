@@ -13,7 +13,6 @@ tags: [guide, section]
 - **Universal value objects** used by multiple contexts (Money, Price, shared IDs)
 - **Application-specific shared ports** with identical meaning in every context (an `IdentityProvider`)
 - **Shared adapters** that implement a library port once for the whole application — on Spring these come from `dca-spring` (`SpringDomainEventPublisher`, `SpringTransactionBoundary`); other frameworks write them here
-- **Specification pattern implementations** (CompositeSpecification, And/Or/Not specifications)
 - **Cross-cutting domain concepts** that have identical meaning everywhere
 
 📦 **Comes from the dependency, not written here:**
@@ -98,4 +97,3 @@ public record Money(BigDecimal amount, Currency currency) implements Value {
 - [Repository<T, ID>](/marker/port-out/repository.md)
 - [AggregateRoot<T, ID>](/marker/tactical/aggregateroot.md)
 - [DomainEvent](/marker/tactical/domainevent.md)
-- [Specification<T>](/marker/tactical/specification.md)

@@ -1,5 +1,6 @@
 # package-structure
 
+- [Cutting the domain model](cutting-the-domain-model.md) — two developers — or two agents — make differently, and the cut costs nothing in a small model. A model with one
 - [Detailed Structure with All Subdivisions](detailed-structure-with-all-subdivisions.md) — com.company.project
 - [Grouping use cases into features](grouping-use-cases-into-features.md) — can declare an organisational segment such as `application/usecases/<usecase>`.
 - [High-Level Structure Overview](high-level-structure-overview.md) — com.company.project/

@@ -9,7 +9,7 @@ applies_to: [java]
 framework: [framework-neutral]
 ---
 
-Domain-free skeleton for an entity: a domain object with a distinct identity that lives *inside* an aggregate. An entity is not an aggregate root — it cannot exist on its own and is created and mutated only through its aggregate root, which is why its constructor and mutators are package-private. Replace `{Name}` / `{context}` / `{name}` / `{basePackage}`. The domain layer is framework-free.
+Domain-free skeleton for an entity: a domain object with a distinct identity that lives *inside* an aggregate. An entity is not an aggregate root — it cannot exist on its own and is created and mutated only through its aggregate root, which is why its constructor and mutators are package-private. Replace `{Name}` / `{context}` / `{name}` / `{basePackage}` / `{aggregate}` — the package of the aggregate root that holds the entity (see [Aggregate packages](/decision/aggregate-packages.md)). The domain layer is framework-free.
 
 ## Languages
 

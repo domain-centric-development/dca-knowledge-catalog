@@ -6,7 +6,7 @@ kind: interface
 signature: "public interface Specification<T>"
 package: dev.domaincentric.dca.buildingblocks.ddd.tactical
 generics: T
-methods: ["boolean isSatisfiedBy(T candidate)"]
+methods: ["boolean isSatisfiedBy(T candidate)", "default Specification<T> and(Specification<T> other)", "default Specification<T> or(Specification<T> other)", "default Specification<T> not()", "static <T> Specification<T> allOf(List<? extends Specification<T>> operands)", "static <T> Specification<T> anyOf(List<? extends Specification<T>> operands)"]
 resource: dca-java/dca-building-blocks/src/main/java/dev/domaincentric/dca/buildingblocks/ddd/tactical/Specification.java
 tags: [tactical, marker]
 ---
@@ -38,12 +38,22 @@ public final class ProductAvailabilitySpecification implements Specification<Pro
   public boolean isSatisfiedBy(Product product) {
     return product.isAvailable();
   }
-
-  public Specification<Product> and(Specification<Product> other) {
-    return candidate -> isSatisfiedBy(candidate) && other.isSatisfiedBy(candidate);
-  }
 }
+
+Specification<Product> sellable =
+    new ProductAvailabilitySpecification().and(new PricedSpecification().not());
 ```
+
+**Combinators:** `and(Specification)`, `or(Specification)`, `not()`,
+`allOf(List)` and `anyOf(List)` build the `CompositeSpecification` types
+`AndSpecification`, `OrSpecification`, `NotSpecification`, `AllOfSpecification` and `AnyOfSpecification`. They are generic, carry no domain meaning and
+are inspectable data, so a domain model never declares its own.
+
+**Translation:** a specification exists so an outgoing adapter can translate it into a
+query. The adapter walks the tree — the composites generically, each leaf type by a mapping it
+owns — and refuses a leaf it cannot translate. A leaf is therefore a domain type whose state is
+values (value objects, ids), never a lambda: a lambda cannot reach the database. The building
+blocks offer no lambda-based factory.
 
 **Pattern:** the interface is generic in the candidate type; `isSatisfiedBy(Object)`
 evaluates the specification for one candidate.
@@ -53,3 +63,8 @@ evaluates the specification for one candidate.
 - Eric Evans' Domain-Driven Design (2003), Chapter 9: "Specification"
 - Martin Fowler's Specifications
 Pattern
+
+## Related mentions in guides (heuristic)
+
+- [Cutting the domain model](/guide/package-structure/cutting-the-domain-model.md)
+- [A specification as a query](/guide/repository-vs-store/a-specification-as-a-query.md)

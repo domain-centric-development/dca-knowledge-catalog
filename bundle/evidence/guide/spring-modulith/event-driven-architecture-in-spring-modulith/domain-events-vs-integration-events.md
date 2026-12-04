@@ -15,7 +15,7 @@ Spring Modulith supports two types of events that align with [Domain-Driven Desi
 
 **Purpose:** Communication within bounded context (module)
 
-**Location:** `{module}/internal/domain/event/` OR `{module}/events/` if kept internal
+**Location:** `{module}/internal/domain/model/<aggregate>/`, beside the aggregate that raises it
 
 **Characteristics:**
 - Scope: Same module, can cross aggregates within module
@@ -28,7 +28,7 @@ Spring Modulith supports two types of events that align with [Domain-Driven Desi
 
 **Example:**
 ```java
-// order/internal/domain/event/OrderCreated.java
+// order/internal/domain/model/order/OrderCreated.java
 public record OrderCreated(
     UUID orderId,
     CustomerId customerId,

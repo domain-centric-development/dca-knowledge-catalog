@@ -56,4 +56,5 @@ Domain Object"
 - [Three parts](/guide/factory/three-parts.md)
 - [Without a session: requests](/guide/factory/without-a-session-requests.md)
 - [Factory for Cross-Context Assembly](/guide/integration-patterns/factory-for-cross-context-assembly.md)
+- [Cutting the domain model](/guide/package-structure/cutting-the-domain-model.md)
 - [DOMAIN LAYER RULES](/guide/rules/domain-layer-rules.md)

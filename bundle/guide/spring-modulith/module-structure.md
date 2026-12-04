@@ -22,13 +22,13 @@ com.company.project
 │   └── internal/ (hidden)
 │       ├── domain/
 │       │   ├── model/
-│       │   │   ├── Order.java (Aggregate Root)
-│       │   │   ├── OrderLine.java (Entity)
-│       │   │   └── Money.java (Value Object)
-│       │   ├── service/
-│       │   │   └── PricingService.java
-│       │   └── event/
-│       │       └── OrderCreated.java (Domain Event)
+│       │   │   ├── Money.java (Value Object)
+│       │   │   └── order/ (aggregate package)
+│       │   │       ├── Order.java (Aggregate Root)
+│       │   │       ├── OrderLine.java (Entity)
+│       │   │       └── OrderCreated.java (Domain Event)
+│       │   └── service/
+│       │       └── PricingService.java
 │       ├── application/
 │       │   ├── createorder/
 │       │   │   ├── CreateOrderInputPort.java

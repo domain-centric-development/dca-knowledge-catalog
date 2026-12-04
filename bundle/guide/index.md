@@ -1,6 +1,6 @@
 # guide
 
-- [archunit-governance/](archunit-governance/index.md) (13)
+- [archunit-governance/](archunit-governance/index.md) (14)
 - [clean-architecture-comparison/](clean-architecture-comparison/index.md) (11)
 - [dependency-structure/](dependency-structure/index.md) (10)
 - [deployment-patterns/](deployment-patterns/index.md) (6)
@@ -12,11 +12,11 @@
 - [integration-patterns/](integration-patterns/index.md) (12)
 - [jwt-implementation-guide/](jwt-implementation-guide/index.md) (19)
 - [language-mappings/](language-mappings/index.md) (11)
-- [package-structure/](package-structure/index.md) (7)
+- [package-structure/](package-structure/index.md) (8)
 - [quick-reference/](quick-reference/index.md) (5)
 - [readme/](readme/index.md) (6)
 - [references/](references/index.md) (16)
-- [repository-vs-store/](repository-vs-store/index.md) (7)
+- [repository-vs-store/](repository-vs-store/index.md) (8)
 - [rules/](rules/index.md) (13)
 - [spring-modulith/](spring-modulith/index.md) (11)
 - [strategic-design/](strategic-design/index.md) (2)

@@ -41,12 +41,12 @@ public record ProductId(UUID value) implements Id {
 ## Related mentions in guides (heuristic)
 
 - [Core Rule Categories](/guide/archunit-governance/core-rule-categories.md)
+- [The Rule Suite's Output](/guide/archunit-governance/the-rule-suite-s-output.md)
 - [Building blocks, as the library defines them](/guide/elements/building-blocks-as-the-library-defines-them.md)
 - [Lessons: what repeats is counted, a person places the correction](/guide/factory/lessons-what-repeats-is-counted-a-person-places-the-correction.md)
 - [Open Host Service Pattern](/guide/integration-patterns/open-host-service-pattern.md)
 - [6. JWT Claims Design](/guide/jwt-implementation-guide/6-jwt-claims-design.md)
 - [Building Blocks](/guide/language-mappings/building-blocks.md)
 - [APPLICATION LAYER RULES](/guide/rules/application-layer-rules.md)
-- [DOMAIN LAYER RULES](/guide/rules/domain-layer-rules.md)
 - [ERROR HANDLING RULES](/guide/rules/error-handling-rules.md)
 - [Shared Kernel Pattern (Strategic DDD)](/guide/strategic-design/shared-kernel-pattern-strategic-ddd.md)

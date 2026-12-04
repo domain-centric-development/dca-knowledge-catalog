@@ -21,7 +21,7 @@ further language is one more file rather than a second copy of this node.
 ## Realizes / governed by
 
 - Markers: [DomainEvent](/marker/tactical/domainevent.md) · [BaseAggregateRoot<T, ID>](/marker/tactical/baseaggregateroot.md)
-- Rules: [Domain Events must implement DomainEvent Marker Interface and be records](/rule/advanced/dca-adv-001.md) · [Domain Events must have a timestamp field](/rule/advanced/dca-adv-008.md) · [Domain Events must not have Spring annotations](/rule/advanced/dca-adv-004.md) · [Domain Events must reside in domain package](/rule/advanced/dca-adv-002.md) · [Domain Events that are not Integration Events must not have a version field](/rule/advanced/dca-adv-007.md)
+- Rules: [Domain Events must implement DomainEvent Marker Interface and be records](/rule/advanced/dca-adv-001.md) · [Domain Events must have a timestamp field](/rule/advanced/dca-adv-008.md) · [Domain Events must not have Spring annotations](/rule/advanced/dca-adv-004.md) · [Domain Events must reside in domain package](/rule/advanced/dca-adv-002.md) · [Domain Events that are not Integration Events must not have a version field](/rule/advanced/dca-adv-007.md) · [A domain event lives in the package of the aggregate that raises it](/rule/tactical/dca-tac-032.md)
 - Guide: [Layer rules](/guide/rules.md) · [Integration patterns](/guide/integration-patterns.md)
 - Decision: [Domain event vs. integration event](/decision/domain-event-vs-integration-event.md)
 - Recipe: [Add a domain event and consumer](/recipe/add-a-domain-event-and-consumer.md)

@@ -84,7 +84,7 @@ tags: [guide, section]
 - Output Port uses domain language and types
 - Output Port implemented by adapters
 - Output Port has no framework dependencies
-- Output Port carries one purpose — one aggregate's persistence or one external capability; when its methods split into groups that disjoint sets of callers use, it is two ports (a god port): split it along the caller groups. A method count is only a prompt to look at the callers, never the criterion
+- Output Port carries one purpose — one aggregate's persistence or one external capability; when its methods split into groups whose signatures share no domain type, it serves unrelated concepts and is two ports (a god port): split it along the groups (`DCA-HEX-022`, experimental, links the methods by the domain types their parameters and return types name; a method naming none neither links nor splits; whether the one group is one purpose stays with the review). Neither a method count nor the use cases that call a method is the criterion — one use case per task makes caller groups measure the use cases, not the port
 - Output Port belongs to application layer
 - Repository interfaces are Output Ports
 - Event Publisher interfaces are Output Ports
@@ -93,7 +93,7 @@ tags: [guide, section]
 ### Repository Interface Rules
 - Repository interface in application layer
 - Repository returns Aggregate Roots only
-- One repository interface per Aggregate Root
+- One repository interface per Aggregate Root: of all output ports, at most one takes the root or returns it (unwrapped from Optional, List and other containers), and that one is its repository (`DCA-TAC-035`, experimental). Ids and values of the root may appear in any port; read models are not roots
 - Repository provides collection-like interface
 - Repository uses domain types, not DTOs
 - Repository manages object lifecycle

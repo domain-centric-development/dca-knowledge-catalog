@@ -52,8 +52,8 @@ Identifiers are Value Objects too, but carry their own marker: `Id`.
 ## Related mentions in guides (heuristic)
 
 - [Core Rule Categories](/guide/archunit-governance/core-rule-categories.md)
-- [Approach 1: DomainGateway Pattern](/guide/domain-services-with-data-dependencies/approach-1-domaingateway-pattern.md)
 - [Application Layer (Use Cases / Application Business Rules)](/guide/elements/application-layer-use-cases-application-business-rules.md)
+- [Cutting the domain model](/guide/package-structure/cutting-the-domain-model.md)
 - [Deviations from the literature](/guide/readme/deviations-from-the-literature.md)
 - [ADAPTER LAYER RULES](/guide/rules/adapter-layer-rules.md)
 - [DOMAIN LAYER RULES](/guide/rules/domain-layer-rules.md)

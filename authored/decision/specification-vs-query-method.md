@@ -19,7 +19,7 @@ build the same rule in two shapes.
 
 1. **Is the rule a named domain concept?** If "large order" is language the domain speaks, encapsulating it as a `LargeOrderSpecification` makes the rule explicit, testable, and reusable. If it is an incidental filter with no domain name, a query method is honest and simpler. **This question alone decides whether a Specification exists.**
 2. **Do you combine it with other rules?** Specifications compose: `largeOrder.and(internationalOrder)`. If you need to mix and match conditions, the Specification pattern is what makes that clean. A query method per combination explodes into `findLargeAndInternational()`, `findLargeAndDomestic()`, …
-3. **Do you evaluate it in memory on an object you already hold, or select from a store?** This decides **how the rule is applied, never whether it is named**. In memory, the use case holds the candidate and asks the Specification (`spec.isSatisfiedBy(candidate)`). Against a store, the use case hands the Specification to the Repository (`findBy(specification)`) and the adapter decides how to answer it — in memory today, pushed down into the query later, without the use case changing.
+3. **Do you evaluate it in memory on an object you already hold, or select from a store?** This decides **how the rule is applied, never whether it is named**. In memory, the use case holds the candidate and asks the Specification (`spec.isSatisfiedBy(candidate)`). Against a store, the use case hands the Specification to the Repository (`findBy(specification)`) and the adapter translates it into its query — the building blocks' composites generically, each leaf type by a mapping the adapter owns — and refuses a leaf it cannot translate by name instead of loading every row and filtering in memory.
 
 **A named rule that selects from a store is both, not either.** The Specification names the rule once, in the
 domain; the Repository accepts it, so the fetch stays at the persistence boundary. Answering such a case with a
@@ -41,7 +41,7 @@ A quick tell: if the same rule appears in a use-case guard *and* in a filter *an
 |---|---|---|
 | Use when | rule is a named domain concept, reused, or composed — including when it selects from a store, and then handed to the Repository | selection the domain has no name for |
 | Shape | domain object, `boolean isSatisfiedBy(T)` | method on a Repository interface |
-| Composition | `and` / `or` / `not` combinators | none — one method per query |
+| Composition | `and` / `or` / `not` / `allOf` / `anyOf` from the building blocks | none — one method per query |
 | Evaluation | in memory, on a candidate you hold | at the persistence boundary |
 | Lives in | domain package | application output-port interface (impl in adapter) |
 

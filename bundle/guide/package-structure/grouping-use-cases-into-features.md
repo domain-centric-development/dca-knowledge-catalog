@@ -41,9 +41,8 @@ A context that has grown into features:
 ```text
 checkout/
 ├── domain/                              # concepts owned by the whole context — never mirrored by feature
-│   ├── model/
+│   ├── model/                           # one package per aggregate, events beside their aggregate
 │   ├── service/
-│   ├── event/
 │   └── readmodel/
 ├── application/
 │   ├── session/                         # feature

@@ -21,7 +21,7 @@ further language is one more file rather than a second copy of this node.
 ## Realizes / governed by
 
 - Marker: [Factory](/marker/tactical/factory.md)
-- Rules: [Factories should implement Factory Marker Interface](/rule/advanced/dca-adv-013.md) · [Factories must reside in domain package](/rule/advanced/dca-adv-014.md) · [Factories must not have Spring annotations](/rule/advanced/dca-adv-015.md) · [Factories should be stateless (only final fields for dependencies)](/rule/advanced/dca-adv-016.md)
+- Rules: [Factories should implement Factory Marker Interface](/rule/advanced/dca-adv-013.md) · [Factories must reside in domain package](/rule/advanced/dca-adv-014.md) · [Factories must not have Spring annotations](/rule/advanced/dca-adv-015.md) · [Factories should be stateless (only final fields for dependencies)](/rule/advanced/dca-adv-016.md) · [A factory of an aggregate lives in that aggregate's package](/rule/tactical/dca-tac-034.md)
 - Guide: [Layer elements](/guide/elements.md) · [Framework annotation rules](/guide/quick-reference/framework-annotations.md)
 - Decisions: [Factory or constructor](/decision/factory-vs-constructor.md)
 - Related template: [Aggregate root](/template/aggregate-root.md)

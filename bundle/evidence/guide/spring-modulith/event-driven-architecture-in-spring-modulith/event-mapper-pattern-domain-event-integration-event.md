@@ -15,8 +15,8 @@ The **Event Mapper** is the outbound equivalent of ACL - it translates internal 
 ```text
 Producing Module (Order):
 │
-├── domain/event/
-│   └── OrderCreated.java             # Internal domain event
+├── domain/model/order/
+│   └── OrderCreated.java             # Internal domain event, beside the Order aggregate
 │
 ├── adapter/outgoing/messaging/       # the channel this adapter speaks to
 │   ├── OrderEventMapper.java            translates domain event → contract
@@ -47,7 +47,7 @@ Producing Module (Order):
 
 ```java
 // Internal Domain Event (Order's domain language)
-package com.company.project.order.domain.event;
+package com.company.project.order.domain.model.order;
 
 public record OrderCreated(
     OrderId orderId,                   // Domain value object

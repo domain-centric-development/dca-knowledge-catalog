@@ -24,6 +24,7 @@ tags: [guide, guide]
 - [Tuning the Rule Catalog](/guide/archunit-governance/tuning-the-rule-catalog.md)
 - [Best Practices](/guide/archunit-governance/best-practices.md)
 - [CI/CD Integration](/guide/archunit-governance/ci-cd-integration.md)
+- [The Rule Suite's Output](/guide/archunit-governance/the-rule-suite-s-output.md)
 - [Common Pitfalls and Solutions](/guide/archunit-governance/common-pitfalls-and-solutions.md)
 - [Additional Resources](/guide/archunit-governance/additional-resources.md)
 - [Catalog kinds and retired identities (2026-09-09)](/guide/archunit-governance/catalog-kinds-and-retired-identities-2026-09-09.md)

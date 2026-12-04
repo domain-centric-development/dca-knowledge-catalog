@@ -16,9 +16,8 @@ governs it stay in that node; this file carries the skeleton only.
 ## `{Name}Factory.java` — factory (domain layer)
 
 ```java
-package {basePackage}.{context}.domain.model;
+package {basePackage}.{context}.domain.model.{aggregate};
 
-import {basePackage}.{context}.domain.event.{Name}Created;
 import dev.domaincentric.dca.buildingblocks.ddd.tactical.Factory;
 
 /**

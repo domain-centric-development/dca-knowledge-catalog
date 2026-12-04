@@ -24,4 +24,7 @@ This structure shows **ALL possible subdivisions** for a fully-featured bounded 
 - Moving files into new subdirectories is a simple refactoring
 - IDEs handle this automatically with refactoring tools
 
+One exception: the domain model is cut into one package per aggregate from the first aggregate on — see
+Cutting the domain model below.
+
 **The structure below is a REFERENCE showing all options, not a prescription to use everything from day one.**
