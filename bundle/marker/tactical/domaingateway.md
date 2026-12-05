@@ -68,4 +68,5 @@ parameter: no registry, no hidden dependency.
 
 - [Approach 1: DomainGateway Pattern](/guide/domain-services-with-data-dependencies/approach-1-domaingateway-pattern.md)
 - [ArchUnit Governance](/guide/domain-services-with-data-dependencies/archunit-governance.md)
+- [Domain Gateway](/guide/repository-vs-store/domain-gateway.md)
 - [DOMAIN LAYER RULES](/guide/rules/domain-layer-rules.md)

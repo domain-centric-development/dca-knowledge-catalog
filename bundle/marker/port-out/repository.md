@@ -85,5 +85,5 @@ Pattern
 - [Deviations from the literature](/guide/readme/deviations-from-the-literature.md)
 - [Repository](/guide/repository-vs-store/repository.md)
 - [APPLICATION LAYER RULES](/guide/rules/application-layer-rules.md)
+- [DOMAIN LAYER RULES](/guide/rules/domain-layer-rules.md)
 - [TRANSACTION RULES](/guide/rules/transaction-rules.md)
-- [Shared Kernel Pattern (Strategic DDD)](/guide/strategic-design/shared-kernel-pattern-strategic-ddd.md)

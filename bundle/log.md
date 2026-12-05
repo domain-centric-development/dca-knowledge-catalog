@@ -6,7 +6,7 @@ Generated bundle: the DCA implementation guide (full text, as Guide containers +
 
 ### Generated zone (rebuilt from sources)
 - Guides: 22
-- Sections: 223
+- Sections: 224
 - Markers: 36
 - Rules: 167
 - Process: 1

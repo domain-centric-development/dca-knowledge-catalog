@@ -13,6 +13,7 @@ Records or queries operational data without an own aggregate lifecycle.
 - Append-/record-style semantics: `record()`, `count()`, `exists()`, `reset()` — lookup by key is allowed; no aggregate `save()` / `delete()` semantics
 - Extends the `Store` marker (`Store extends OutputPort`) — never the `Repository` marker
 - Implementation lives in `adapter.outgoing/`
+- Keeps the context's **own** operational data. A port that reads a neighbour context through its `api/` (an anti-corruption layer) is a plain output port, not a store
 
 ```java
 public interface LoginProtectionStore extends Store {

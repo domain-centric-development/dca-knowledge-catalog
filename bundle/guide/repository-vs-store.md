@@ -18,3 +18,4 @@ DCA distinguishes two kinds of persistence-shaped output ports. Both `extend Out
 - [Rules of thumb](/guide/repository-vs-store/rules-of-thumb.md)
 - [Why the distinction matters](/guide/repository-vs-store/why-the-distinction-matters.md)
 - [Separate domain and persistence model](/guide/repository-vs-store/separate-domain-and-persistence-model.md)
+- [Domain Gateway](/guide/repository-vs-store/domain-gateway.md)

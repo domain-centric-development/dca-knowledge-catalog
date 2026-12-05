@@ -10,7 +10,7 @@ Knowledge for building Domain-Centric Architecture applications. **Generated zon
 
 - [decision/](decision/index.md) (38) — Decision guides for design forks (which pattern, when).
 - [evidence/](evidence/index.md) (387)
-- [guide/](guide/index.md) (245) — The compact implementation guide — patterns, governance, supplementary guides (full text).
+- [guide/](guide/index.md) (246) — The compact implementation guide — patterns, governance, supplementary guides (full text).
 - [marker/](marker/index.md) (36) — Architectural marker interfaces — the contracts a new application implements.
 - [note/](note/index.md) (2) — Compounded query answers — synthesis made permanent.
 - [pitfall/](pitfall/index.md) (65) — Anti-patterns and the rules that forbid them.

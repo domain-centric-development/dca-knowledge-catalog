@@ -60,5 +60,5 @@ interface), and the infrastructure provides concrete implementations.
 - [Structure Evolution Example: From Startup to Maturity](/guide/package-structure/structure-evolution-example-from-startup-to-maturity.md)
 - [Deviations from the literature](/guide/readme/deviations-from-the-literature.md)
 - [APPLICATION LAYER RULES](/guide/rules/application-layer-rules.md)
-- [ERROR HANDLING RULES](/guide/rules/error-handling-rules.md)
+- [DOMAIN LAYER RULES](/guide/rules/domain-layer-rules.md)
 - [Shared Kernel Pattern (Strategic DDD)](/guide/strategic-design/shared-kernel-pattern-strategic-ddd.md)

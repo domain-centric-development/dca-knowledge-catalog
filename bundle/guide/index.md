@@ -16,7 +16,7 @@
 - [quick-reference/](quick-reference/index.md) (5)
 - [readme/](readme/index.md) (6)
 - [references/](references/index.md) (16)
-- [repository-vs-store/](repository-vs-store/index.md) (8)
+- [repository-vs-store/](repository-vs-store/index.md) (9)
 - [rules/](rules/index.md) (13)
 - [spring-modulith/](spring-modulith/index.md) (11)
 - [strategic-design/](strategic-design/index.md) (2)
