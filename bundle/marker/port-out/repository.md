@@ -83,7 +83,7 @@ Pattern
 - [Ports and Use Cases](/guide/language-mappings/ports-and-use-cases.md)
 - [Cutting the domain model](/guide/package-structure/cutting-the-domain-model.md)
 - [Deviations from the literature](/guide/readme/deviations-from-the-literature.md)
+- [Is it an aggregate?](/guide/repository-vs-store/is-it-an-aggregate.md)
 - [Repository](/guide/repository-vs-store/repository.md)
 - [APPLICATION LAYER RULES](/guide/rules/application-layer-rules.md)
 - [DOMAIN LAYER RULES](/guide/rules/domain-layer-rules.md)
-- [TRANSACTION RULES](/guide/rules/transaction-rules.md)

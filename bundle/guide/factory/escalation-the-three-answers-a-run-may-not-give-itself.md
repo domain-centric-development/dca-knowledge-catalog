@@ -27,7 +27,12 @@ the pipeline reads from the story's diff whether its line is one the story added
 never converges: each round finds a few more old defects, and the story pays a round for every one.
 So a pre-existing defect is recorded beside the story and costs no round, a blocker included; a
 `changes-requested` whose blocking rows are all pre-existing goes on as a pass, and a `pass` over a
-blocking defect the story introduced is no pass. From the second round on the judge reviews what the
+blocking defect the story introduced is no pass. An omission is the exception to the line test: a
+change the story's own plan names — or a finding row a task says it closes — that the diff does not
+make lies, by its nature, on lines the story did not touch. The judge files it under the *plan*
+perspective, and such a row is the story's own wherever it lies; it sends the story back. The pipeline
+alone decides whether a story goes on: the stage that documents it acts on that decision and never
+weighs the verdict again. From the second round on the judge reviews what the
 round changed: a new blocking finding on a line the round did not touch, at a place no earlier verdict
 named, is recorded as a minor. A defect names its class, and every instance of the class goes into
 one round — fixing one instance a round is the loop again. A pre-existing blocker is offered to a

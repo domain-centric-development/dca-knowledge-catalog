@@ -23,7 +23,7 @@ tags: [guide, section]
   gateway. Per call there is only the transaction: what a call needs of it, the ports bound to that transaction, is
   lent from the one adapter (a borrow, or a thin view pairing the adapter with the open transaction), never a new
   adapter. Nothing is created, copied or cloned per call (in Rust `DCA-RS-009`, experimental, reports a use case that
-  clones itself or builds an adapter in its own body)
+  clones itself or a port it holds, or builds an adapter in its own body)
 - Use case orchestrates domain objects
 - Use case is thin, delegates to domain
 - A use case keeps no state between calls: what it holds is set once, by its constructor — the ports and services
@@ -82,6 +82,10 @@ tags: [guide, section]
 - Output Port defines a capability the application needs but does not own — persistence, another context, an external system, messaging, the caller's identity — declared in the application's language and fulfilled by an adapter, in-memory or remote alike
 - Output Port is called by a use case — or by an incoming adapter that translates request context into the project's language (the identity port); an interface that only serves adapter mechanics is not a port
 - Output Port uses domain language and types
+- Output Port's signature speaks the model, never the medium: no file, path, stream, socket or the platform's I/O
+  failure in a parameter, a return type or a declared failure (`DCA-HEX-023`, experimental). A port that hands over
+  the file leaves the format's grammar to its caller, and the caller is the domain: the aggregate ends up holding the
+  file's text and parsing it. The adapter behind the port reads the medium and returns the aggregate or its values
 - Output Port implemented by adapters
 - Output Port has no framework dependencies
 - Output Port carries one purpose — one aggregate's persistence or one external capability; when its methods split into groups whose signatures share no domain type, it serves unrelated concepts and is two ports (a god port): split it along the groups (`DCA-HEX-022`, experimental, links the methods by the domain types their parameters and return types name; a method naming none neither links nor splits; whether the one group is one purpose stays with the review). Neither a method count nor the use cases that call a method is the criterion — one use case per task makes caller groups measure the use cases, not the port

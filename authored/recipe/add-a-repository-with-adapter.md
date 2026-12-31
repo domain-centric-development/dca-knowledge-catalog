@@ -40,5 +40,6 @@ Give an aggregate root a persistence port: an interface in the application layer
 - Guide: [Layer rules](/guide/rules.md) · [Deviations from the literature](/guide/readme/deviations-from-the-literature.md) · [Layer elements](/guide/elements.md) · [Port placement](/guide/quick-reference/port-placement.md)
 - The aggregate this repository serves: [Add an aggregate](/recipe/add-an-aggregate.md)
 - Going to a database later: [Move a repository from memory to a database](/recipe/move-a-repository-to-a-database.md)
+- In Rust, how one adapter serves concurrent transactions: [Share an adapter, open a transaction](/recipe/share-an-adapter-open-a-transaction-in-rust.md)
 - Bulk methods on the port: [Add a bulk operation](/recipe/add-a-bulk-operation.md)
 - Pitfalls: [Repository name does not match the aggregate](/pitfall/repository-name-does-not-match-aggregate.md) · [Reconstitution raises the creation event](/pitfall/reconstitution-raises-creation-event.md) · [A Repository for a non-aggregate](/pitfall/repository-for-non-aggregate.md) — non-aggregate data gets a Store ([Repository vs Store](/decision/repository-vs-store.md))

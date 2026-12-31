@@ -57,6 +57,8 @@ tags: [guide, section]
 - An output adapter calls no method of an aggregate root that changes its state. It stores and loads what the
   aggregate holds; a change it makes on its own bypasses the guard, the event and the use case that owns it
 - Adapter translates between domain and external world
+- Output Adapter reads the medium — the file, the stream, the response — parses its format and returns the model the
+  port names; a failure of the medium becomes the port's declared failure, never the platform's I/O error
 - Adapter contains framework-specific code
 - Adapter handles data transformation
 - Adapter protects domain from external changes

@@ -16,6 +16,15 @@ evidence_for: "/rule/hexagonal/dca-hex-022.md#involvedbysignature"
    * arguments and arrays, the type arguments the interface gives its supertypes resolved.
    */
   static java.util.Map<String, java.util.Set<JavaClass>> involvedBySignature(JavaClass port) {
+    return involvedBySignature(port, false);
+  }
+
+/**
+   * As {@link #involvedBySignature(JavaClass)}; with {@code declaredFailures} the types of each
+   * method's throws clause are named as well.
+   */
+  static java.util.Map<String, java.util.Set<JavaClass>> involvedBySignature(
+      JavaClass port, boolean declaredFailures) {
     java.util.Map<String, java.util.Map<String, JavaType>> bindings = new java.util.HashMap<>();
     java.util.Deque<JavaClass> todo = new java.util.ArrayDeque<>(List.of(port));
     bindings.put(port.getName(), java.util.Map.of());
@@ -53,6 +62,9 @@ evidence_for: "/rule/hexagonal/dca-hex-022.md#involvedbysignature"
         java.util.Set<JavaClass> involved = new java.util.LinkedHashSet<>();
         method.getParameterTypes().forEach(t -> involve(t, own, involved, 0));
         involve(method.getReturnType(), own, involved, 0);
+        if (declaredFailures) {
+          method.getThrowsClause().getTypes().forEach(t -> involve(t, own, involved, 0));
+        }
         String key =
             method.getName()
                 + "("

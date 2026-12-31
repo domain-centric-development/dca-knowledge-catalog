@@ -131,7 +131,8 @@ tags: [guide, section]
   value or exception two or more aggregates use lives in `model/` itself; a
   value cluster no aggregate owns is a concept module `model/<concept>/`, named in the ubiquitous language. Whether a
   cluster is an aggregate is decided by the four criteria of an aggregate — identity, lifecycle by commands,
-  invariants on change, its own transaction — before it is filed as a concept module
+  invariants of the whole, its own transaction — asked of the concept, not of what the code does today — before it is
+  filed as a concept module
 - **Every aggregate root lives in a package of its own below the model package** — never two roots in one package,
   never a root directly in the model package (`DCA-TAC-028`, experimental)
 - **An entity lives in the package of its aggregate root** — the root whose state holds it, directly or through other
@@ -263,6 +264,13 @@ adapter behind it does. Nothing above this line depends on the answer.
 - Domain is UI-agnostic
 - Domain uses pure language features
 - Domain can be tested without infrastructure
+- Domain reaches nothing outside the process: no file, path, socket, process, environment variable or system
+  clock (`DCA-ONI-005`, experimental). The platform library is allowed in the domain (`DCA-ONI-002`), and the
+  platform library is where all of these live. Time and the outside reach the domain through a port or as a value:
+  the use case hands in the current instant, an adapter hands back what it read
+- Domain does not split text into lines (`DCA-ONI-006`, experimental, a heuristic over the calls). Splitting lines is
+  reading a document, the grammar of a file format, and that is the adapter's work. A value object that parses its
+  own short notation splits nothing into lines and passes
 - Domain reflects business, not database structure
 - Ubiquitous Language used throughout domain code
 - The context's glossary names the terms **and the operations**, each with the word the code uses; an

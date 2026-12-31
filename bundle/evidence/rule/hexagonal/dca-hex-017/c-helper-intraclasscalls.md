@@ -190,7 +190,8 @@ internal sealed class IntraClassCalls
         return reached;
     }
 
-    private static IEnumerable<MethodBase> UnitsOf(Type type)
+    /// <summary>Every method and constructor of a type and of the types nested in it, at any depth.</summary>
+    internal static IEnumerable<MethodBase> UnitsOf(Type type)
     {
         const BindingFlags all = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static | BindingFlags.DeclaredOnly;
         foreach (var method in type.GetMethods(all).Cast<MethodBase>().Concat(type.GetConstructors(all)))

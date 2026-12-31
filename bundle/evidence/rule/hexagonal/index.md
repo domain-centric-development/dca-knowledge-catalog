@@ -6,3 +6,4 @@
 - [dca-hex-020/](dca-hex-020/index.md) (3)
 - [dca-hex-021/](dca-hex-021/index.md) (4)
 - [dca-hex-022/](dca-hex-022/index.md) (10)
+- [dca-hex-023/](dca-hex-023/index.md) (6)

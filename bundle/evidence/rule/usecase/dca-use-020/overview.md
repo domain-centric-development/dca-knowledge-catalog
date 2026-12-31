@@ -27,7 +27,7 @@ No code unit calls the platform's parse API for a universally unique identifier 
 
 ## Rust reading
 
-Unpublished (dca-rust); the suite implements it. **Held by** a lint or a test (clippy).
+Unpublished (dca-rust); planned, not yet implemented. **Held by** a lint or a test (clippy).
 
 **Selection.** Every application crate.
 

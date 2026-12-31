@@ -13,7 +13,8 @@ evidence_for: "/guide/rules/domain-layer-rules.md#domain-model-cut-rules"
   value or exception two or more aggregates use lives in `model/` itself; a
   value cluster no aggregate owns is a concept module `model/<concept>/`, named in the ubiquitous language. Whether a
   cluster is an aggregate is decided by the four criteria of an aggregate — identity, lifecycle by commands,
-  invariants on change, its own transaction — before it is filed as a concept module
+  invariants of the whole, its own transaction — asked of the concept, not of what the code does today — before it is
+  filed as a concept module
 - **Every aggregate root lives in a package of its own below the model package** — never two roots in one package,
   never a root directly in the model package (`DCA-TAC-028`, experimental)
 - **An entity lives in the package of its aggregate root** — the root whose state holds it, directly or through other

@@ -8,14 +8,14 @@ Generated bundle: the DCA implementation guide (full text, as Guide containers +
 - Guides: 22
 - Sections: 224
 - Markers: 36
-- Rules: 167
+- Rules: 170
 - Process: 1
-- Reference: 390
+- Reference: 406
 
 ### Extensible zone (authored, preserved across regeneration)
-- Recipe: 29
+- Recipe: 30
 - Decision: 38
-- Pitfall: 65
+- Pitfall: 67
 - Template: 51
 - Note: 2
-- Total authored: 185
+- Total authored: 188

@@ -19,6 +19,9 @@ A Rust port takes `&mut self`, so a use case holds none it would call that way: 
 and what answers through `&self` (a clock, an id source, a gateway), and takes its repositories, stores and event
 publisher from the transaction's unit on every call, reads included. The use case itself answers through `&self`
 only (`DCA-USE-021`).
+Over a pooled database the unit hands out a thin view that borrows the open transaction. An adapter that keeps no
+state between calls — files, a client — implements the port for a shared reference to itself (`&Adapter`), and the
+unit lends that reference: concurrent transactions share the one adapter, neither copying it nor waiting for it.
 
 | Concept | Java | C# |
 |---|---|---|

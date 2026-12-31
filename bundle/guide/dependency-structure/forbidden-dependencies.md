@@ -10,6 +10,8 @@ tags: [guide, section]
 - ❌ Domain → Application
 - ❌ Domain → Adapter
 - ❌ Domain → Infrastructure
+- ❌ Domain → anything outside the process: files, paths, network, processes, environment, system clock
+  (`DCA-ONI-005`, experimental) — time and the outside come through a port or as a value
 - ❌ Application → Adapter
 - ❌ Application → Infrastructure
 - ❌ Incoming adapter → Infrastructure (`DCA-HEX-004`)

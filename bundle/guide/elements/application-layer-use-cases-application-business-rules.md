@@ -125,6 +125,16 @@ The test in one sentence: *does the application need this capability without own
 the dependency point from the adapter to the port?* If not, drop the `OutputPort` marker and put
 the type where its caller lives.
 
+**An output port carries the model, not the medium.** Where the port is cut decides who does the
+translation. A port that returns "the files, read as they are" — paths with their text, failing with
+the platform's I/O error — leaves the adapter nothing but the reading; the format's grammar moves to
+the caller, and the caller is the domain. The aggregate then holds the file's text and parses it,
+and every change of the format reaches the model. A port that returns the aggregate puts the
+grammar where the medium is: the adapter reads the file, parses it and hands back the aggregate or
+its values; its own failure becomes the port's declared failure. The same holds for a stream, a
+socket or a response body. `DCA-HEX-023` (experimental) checks the signature: no file, path,
+stream, socket or I/O failure in a port's parameters, return types or declared failures.
+
 ### Shaping the Result
 
 The rules above fix the *edges* of a result: its name and place (`*Result`, in the use-case package), its
@@ -242,3 +252,10 @@ maps the answer to a route.
 - [OutputPort](/marker/port-out/outputport.md)
 - [Repository<T, ID>](/marker/port-out/repository.md)
 - [AggregateRoot<T, ID>](/marker/tactical/aggregateroot.md)
+
+## Evidence slices
+
+- [Use Case Pattern with Input Ports](/evidence/guide/elements/application-layer-use-cases-application-business-rules/use-case-pattern-with-input-ports.md)
+- [What is a port, and what is not](/evidence/guide/elements/application-layer-use-cases-application-business-rules/what-is-a-port-and-what-is-not.md)
+- [Shaping the Result](/evidence/guide/elements/application-layer-use-cases-application-business-rules/shaping-the-result.md)
+- [Application Layer Components](/evidence/guide/elements/application-layer-use-cases-application-business-rules/application-layer-components.md)

@@ -10,7 +10,7 @@ enforced_by: "UseCaseRules#DCA-USE-020"
 status: enforced
 maturity: experimental
 rule_set: usecase
-implementations: [java, dotnet, rust]
+implementations: [java, dotnet]
 resource: dca-java/dca-archunit/src/main/java/dev/domaincentric/dca/archunit/rules/UseCaseRules.java
 tags: [usecase, archunit]
 resource_dotnet: dca-dotnet/src/DomainCentric.ArchRules/Rules/UseCaseRules.cs
@@ -36,7 +36,7 @@ No code unit calls the platform's parse API for a universally unique identifier 
 
 ## Rust reading
 
-Unpublished (dca-rust); the suite implements it. **Held by** a lint or a test (clippy).
+Unpublished (dca-rust); planned, not yet implemented. **Held by** a lint or a test (clippy).
 
 **Selection.** Every application crate.
 
